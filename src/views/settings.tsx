@@ -11,6 +11,7 @@ import { PlanRulesForm } from '@/components/plan-rules';
 import { ListPicker, TagPicker } from '@/components/task-bits';
 import { TimeField } from '@/components/time-field';
 import { type Prefs, type Show, SMART, type SmartId, useData } from '@/data';
+import { AI } from '@/lib/ai';
 import { today as todayKey } from '@/lib/dates';
 import { build, db, newId } from '@/lib/db';
 import { makeBackup, makeCsv, readBackup, restore, saveFile } from '@/lib/backup';
@@ -57,8 +58,12 @@ const KEYS: [string, string][] = [
   ['G then W', 'Next 7 days'],
   ['G then C', 'Calendar'],
   ['G then L', 'Plan'],
-  ['G then A', 'Ask'],
-  ['G then N', 'Meetings'],
+  ...((AI
+    ? [
+        ['G then A', 'Ask'],
+        ['G then N', 'Meetings'],
+      ]
+    : []) as [string, string][]),
   ['G then M', 'Matrix'],
   ['G then H', 'Habits'],
   ['G then F', 'Focus'],
@@ -184,14 +189,16 @@ function Screens() {
   return (
     <>
       <p className="muted">Hide what you do not use. Nothing is deleted.</p>
-      {(Object.keys(names) as (keyof Prefs['features'])[]).map((k) => (
-        <Check
-          key={k}
-          name={names[k]}
-          on={prefs.features[k]}
-          set={(on) => void setPrefs({ features: { ...prefs.features, [k]: on } })}
-        />
-      ))}
+      {(Object.keys(names) as (keyof Prefs['features'])[])
+        .filter((k) => AI || (k !== 'ask' && k !== 'meetings'))
+        .map((k) => (
+          <Check
+            key={k}
+            name={names[k]}
+            on={prefs.features[k]}
+            set={(on) => void setPrefs({ features: { ...prefs.features, [k]: on } })}
+          />
+        ))}
       <h2 style={{ margin: '26px 0 4px' }}>Smart lists</h2>
       {(Object.keys(SMART) as SmartId[]).map((k) => (
         <Opt key={k} name={SMART[k]}>
@@ -250,18 +257,22 @@ function Tasks() {
           {displayName(look.lists.get(prefs.defaultList ?? '')?.name ?? 'Inbox')}
         </button>
       </Opt>
-      <Check
-        name="Let Claude choose the list and tags"
-        hint="Only when you chose none, and only from your own lists and tags. It goes by your own tasks: the title and up to 60 earlier ones go to Anthropic."
-        on={prefs.autoFile}
-        set={(autoFile) => void setPrefs({ autoFile })}
-      />
-      <Check
-        name="Let Claude polish new tasks"
-        hint="Corrects the title and puts an emoji before it, improves a description you wrote, and adds key words below it for the search. The title and description go to Anthropic, for about 2 US cents a task."
-        on={prefs.autoWord}
-        set={(autoWord) => void setPrefs({ autoWord })}
-      />
+      {AI && (
+        <>
+          <Check
+            name="Let Claude choose the list and tags"
+            hint="Only when you chose none, and only from your own lists and tags. It goes by your own tasks: the title and up to 60 earlier ones go to Anthropic."
+            on={prefs.autoFile}
+            set={(autoFile) => void setPrefs({ autoFile })}
+          />
+          <Check
+            name="Let Claude polish new tasks"
+            hint="Corrects the title and puts an emoji before it, improves a description you wrote, and adds key words below it for the search. The title and description go to Anthropic, for about 2 US cents a task."
+            on={prefs.autoWord}
+            set={(autoWord) => void setPrefs({ autoWord })}
+          />
+        </>
+      )}
       <Opt name="Date">
         <Seg
           label="Date"

@@ -2,6 +2,8 @@
 
 [← Back to the README](../README.md)
 
+> **In Reminder Notebook, everything that asks Claude is off.** It needs a paid key. Meetings, Ask, help with tasks, planning in words, guessed lengths and calendar screenshots are hidden, and nothing is sent to Claude. To use them, deploy their server functions, save an `ANTHROPIC_API_KEY` in Supabase, set `VITE_AI=on` in `.env` and deploy the app again.
+
 **Every day:** [Tasks](#tasks) · [Repeats and reminders](#repeats-and-reminders) · [Calendar](#calendar) · [Matrix](#matrix) · [Habits, focus and progress](#habits-focus-and-progress)
 
 **Planning:** [Plan](#plan) · [Postponed tasks](#postponed-tasks) · [Waiting for someone](#waiting-for-someone) · [Topics](#topics)

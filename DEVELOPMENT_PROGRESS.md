@@ -11,6 +11,7 @@ Last updated: 31 December 2026
 | Voice in Bangla and English | `src/lib/understand.ts`, `src/lib/voice.ts`, `src/components/voice.tsx` | Tests, simulated speech |
 | Automatic reminders 1 day and 5 hours before | `src/lib/reminders.ts`, `server/remind.ts` | Tests |
 | To do, In progress, Done | `src/lib/tasks.ts`, `src/components/task-detail.tsx`, `20261231020000_in_progress.sql` | Tests, practice database, browser |
+| Paid AI parts are off and hidden | `src/lib/ai.ts` | Tests, browser |
 | A large Speak button on the laptop too | `src/app.tsx`, `src/styles.css` | Browser |
 | Pastel look: cream, lilac and mauve, Poppins letters, new icon colours; light all day unless changed in Settings | `src/styles.css`, `src/lib/appearance.ts`, `public/` | Tests, browser |
 

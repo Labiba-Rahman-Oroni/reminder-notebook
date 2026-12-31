@@ -22,6 +22,7 @@ import {
 import { type FormEvent, type ReactNode, useMemo, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { SMART, type SmartId, useData } from '@/data';
+import { AI } from '@/lib/ai';
 import { build } from '@/lib/db';
 import { type Change, commit, update } from '@/lib/store';
 import type { Folder, List, Tag, Task } from '@/lib/types';
@@ -380,7 +381,7 @@ export function Editor({ editing, onClose }: { editing: NonNullable<Editing>; on
                 value={String(v.about ?? '')}
                 onChange={(e) => set({ about: e.target.value })}
               />
-              <span className="small muted">Claude reads this when it chooses a list.</span>
+              {AI && <span className="small muted">Claude reads this when it chooses a list.</span>}
             </label>
             {/* Folders cannot be made here any more; lists can still leave or change the ones there are. */}
             {folders.length > 0 && (

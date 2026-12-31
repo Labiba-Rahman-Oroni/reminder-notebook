@@ -26,6 +26,7 @@ import { finishNew, useUnsorted } from './components/new-task-help';
 import { Reminders } from './components/reminders';
 import { VoiceWindow } from './components/voice';
 import { DataProvider, useData } from './data';
+import { AI } from './lib/ai';
 import { useAppearance } from './lib/appearance-store';
 import { openOf } from './lib/filing';
 import { takeAside } from './lib/new-task';
@@ -65,8 +66,8 @@ export function App() {
                   <Route path="/tasks/:scope" element={<TasksPage />} />
                   <Route path="/calendar" element={<CalendarPage />} />
                   <Route path="/plan" element={<PlanPage />} />
-                  <Route path="/ask" element={<AskPage />} />
-                  <Route path="/meetings" element={<MeetingsPage />} />
+                  {AI && <Route path="/ask" element={<AskPage />} />}
+                  {AI && <Route path="/meetings" element={<MeetingsPage />} />}
                   <Route path="/matrix" element={<MatrixPage />} />
                   <Route path="/habits" element={<HabitsPage />} />
                   <Route path="/focus" element={<FocusPage />} />
@@ -193,7 +194,7 @@ function Shell() {
             w: '/tasks/week',
             c: '/calendar',
             l: '/plan',
-            n: '/meetings',
+            ...(AI && { n: '/meetings' }),
             m: '/matrix',
             h: '/habits',
             f: '/focus',
@@ -202,7 +203,7 @@ function Shell() {
           } as Record<string, string>
         )[e.key];
         if (to) go(to);
-        if (e.key === 'a') {
+        if (AI && e.key === 'a') {
           e.preventDefault();
           toAsk.current();
         }

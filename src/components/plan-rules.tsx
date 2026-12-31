@@ -1,4 +1,5 @@
 import { type Prefs, useData } from '@/data';
+import { AI } from '@/lib/ai';
 import { displayName } from '@/lib/list-icons';
 import { type Area, DEFAULT_RULES, guessArea, type Hours, type PlanRules, usualLength } from '@/lib/planner';
 import type { List } from '@/lib/types';
@@ -135,12 +136,14 @@ export function PlanRulesForm() {
           />
         </Opt>
       )}
-      <Check
-        name="Guess missing lengths"
-        hint={`Claude goes by the titles and by your other tasks. Without it, ${lengthText(usualLength(prefs.defaultMinutes))} is used.`}
-        on={r.guess}
-        set={(on) => set({ guess: on })}
-      />
+      {AI && (
+        <Check
+          name="Guess missing lengths"
+          hint={`Claude goes by the titles and by your other tasks. Without it, ${lengthText(usualLength(prefs.defaultMinutes))} is used.`}
+          on={r.guess}
+          set={(on) => set({ guess: on })}
+        />
+      )}
       <h2 style={{ margin: '26px 0 4px' }}>What each list holds</h2>
       {areas.map((a) => (
         <Opt

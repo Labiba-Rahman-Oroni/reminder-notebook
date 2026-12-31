@@ -37,6 +37,7 @@ import { confirmDate, Meta, TaskMenu, Tick } from '@/components/task-bits';
 import { purge, TaskDetail } from '@/components/task-detail';
 import { TidyUp } from '@/components/tidy-up';
 import { SMART, type SmartId, useData } from '@/data';
+import { AI } from '@/lib/ai';
 import { addDays, allDayIso, dayKey, dayLabel, fromDay, moveToDay, startDay } from '@/lib/dates';
 import { db } from '@/lib/db';
 import { displayName } from '@/lib/list-icons';
@@ -279,7 +280,7 @@ export function TasksPage() {
     }, [scope, prefs.showDone, today]) ?? [];
   /** Offered from a few tasks on: fewer are sorted sooner by hand. */
   const old = useMemo(
-    () => (['inbox', 'all', 'today'].includes(scope) ? oldTasks(d) : []),
+    () => (AI && ['inbox', 'all', 'today'].includes(scope) ? oldTasks(d) : []),
     [scope, d.tasks, d.today, tidying],
   );
   const { top, children } = useMemo(() => nest(sortTasks(list, sort, look)), [list, sort, look]);

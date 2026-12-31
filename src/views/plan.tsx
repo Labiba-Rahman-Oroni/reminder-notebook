@@ -34,6 +34,7 @@ import { GuessedMark, PlanWords, useGuesses, useWords } from '@/components/plan-
 import { PutOffBit } from '@/components/task-bits';
 import { TaskCard } from '@/components/task-card';
 import { useData } from '@/data';
+import { AI } from '@/lib/ai';
 import { colorOf, columns } from '@/lib/calendar';
 import { addDays, dateText, fromDay } from '@/lib/dates';
 import { displayName } from '@/lib/list-icons';
@@ -164,7 +165,7 @@ export function PlanPage() {
   // A screenshot can be pasted anywhere on this page.
   useEffect(() => {
     const paste = (e: ClipboardEvent) => {
-      const more = picturesIn(e.clipboardData);
+      const more = AI ? picturesIn(e.clipboardData) : [];
       if (!more.length) return;
       e.preventDefault();
       addShots(more);
@@ -345,7 +346,7 @@ export function PlanPage() {
       <SlidersHorizontal size={18} />
     </button>
   );
-  const outlook = (
+  const outlook = AI && (
     <button
       className={phone ? 'icon-btn' : 'btn from-outlook'}
       aria-label="Add Outlook screenshot"
@@ -363,7 +364,7 @@ export function PlanPage() {
     </button>
   );
   const parts = { plan, act, onRules: () => setOpenRules(true) };
-  const typing = (
+  const typing = AI && (
     <PlanWords
       words={words}
       requests={requests}

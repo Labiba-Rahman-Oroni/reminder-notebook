@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { type Data, useData } from '@/data';
+import { AI } from '@/lib/ai';
 import { NoAnswer, TROUBLES } from '@/lib/ask';
 import { addStep, type Better, bettering, type FirstStep, improve, smaller, timesFor } from '@/lib/assistant';
 import { db } from '@/lib/db';
@@ -219,15 +220,21 @@ export function Unstick({ task: t, onClose }: { task: Task; onClose: () => void 
   if (state?.is !== 'here')
     return (
       <div className="unstick">
-        <p>Time to rethink it: begin with a small piece, or let it go.</p>
+        <p>
+          {AI
+            ? 'Time to rethink it: begin with a small piece, or let it go.'
+            : 'Postponed many times. Make it smaller, give it a new day, or let it go.'}
+        </p>
         {state ? (
           <Waiting {...{ state, begin, end }} text="Looking for a first step…" />
         ) : (
           <div className="row wrap">
-            <button className="btn" onClick={() => void begin()}>
-              <Sparkles size={16} />
-              Find a 15-minute start
-            </button>
+            {AI && (
+              <button className="btn" onClick={() => void begin()}>
+                <Sparkles size={16} />
+                Find a 15-minute start
+              </button>
+            )}
             {letGoButton(false)}
           </div>
         )}

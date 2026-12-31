@@ -27,6 +27,7 @@ import {
 import { lazy, type RefObject, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useData } from '@/data';
+import { AI } from '@/lib/ai';
 import { dateText, isOverdue } from '@/lib/dates';
 import { build, db } from '@/lib/db';
 import { forgetTask } from '@/lib/ask';
@@ -364,7 +365,7 @@ function Editor({ task: t, day, draft, card, onClose, onCancel, onOpen }: Place 
           </p>
         )}
         {alive && help.state && <Improvement task={t} help={help} />}
-        {alive && unclear && !help.state && !polished && (
+        {AI && alive && unclear && !help.state && !polished && (
           <p className="vague small">
             Will you know what this means in a week?
             <button className="link" onClick={() => void help.begin()}>
@@ -463,7 +464,7 @@ function Editor({ task: t, day, draft, card, onClose, onCancel, onOpen }: Place 
                 </button>
               )
             ))}
-          {alive && (
+          {AI && alive && (
             <button
               className={`chip${card ? ' add' : ''}`}
               title="Suggests a clearer title, a description, key words and a checklist"

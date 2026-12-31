@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react';
+import { AI, withoutAi } from '@/lib/ai';
 import { today as todayKey } from '@/lib/dates';
 import { db } from '@/lib/db';
 import { DEFAULT_RULES, type PlanRules } from '@/lib/planner';
@@ -223,7 +224,7 @@ export function DataProvider({ userId, children }: { userId: string; children: R
     if (!small || !open) return null;
     const { saved, lists: allLists, ...rest } = small;
     const D = DEFAULT_PREFS;
-    const prefs: Prefs = {
+    const all: Prefs = {
       ...D,
       ...saved,
       smart: { ...D.smart, ...saved.smart },
@@ -233,6 +234,7 @@ export function DataProvider({ userId, children }: { userId: string; children: R
       plan: { ...D.plan, ...saved.plan },
       meetings: { ...D.meetings, ...saved.meetings },
     };
+    const prefs = AI ? all : withoutAi(all);
     const byId = new Map(allLists.map((l) => [l.id, l]));
     const taskById = new Map(open.map((t) => [t.id, t]));
     const shut = new Set(allLists.filter((l) => l.archived_at).map((l) => l.id));
