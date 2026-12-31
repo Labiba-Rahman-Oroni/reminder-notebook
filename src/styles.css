@@ -2682,6 +2682,11 @@ button.wait:hover {
     box-shadow: var(--shadow);
     z-index: 30;
   }
+  .fab.speak {
+    bottom: calc(146px + var(--foot));
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
   .veil {
     align-items: end;
     padding: 0;
@@ -6305,4 +6310,70 @@ hr {
   border: 0;
   border-top: 1px solid var(--line);
   margin: 12px 0;
+}
+
+.voice {
+  display: grid;
+  gap: 14px;
+}
+.voice .ear {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+.voice .ear.on {
+  animation: hearing 1.4s ease-in-out infinite;
+}
+@keyframes hearing {
+  50% {
+    box-shadow: 0 0 0 14px var(--tint);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice .ear.on {
+    animation: none;
+    box-shadow: 0 0 0 8px var(--tint);
+  }
+}
+.voice .heard {
+  min-height: 48px;
+  text-align: center;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.voice .asks {
+  text-align: center;
+  font-weight: 600;
+}
+.voice .kept {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 11px 13px;
+  text-align: start;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+}
+.voice .kept small {
+  color: var(--soft);
+}
+.voice form {
+  display: flex;
+  gap: 8px;
+}
+.voice form input {
+  flex: 1;
+  min-width: 0;
+}
+.voice .choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }

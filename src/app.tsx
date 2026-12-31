@@ -7,6 +7,7 @@ import {
   Leaf,
   ListTodo,
   MessageCircle,
+  Mic,
   NotebookPen,
   Plus,
   Search,
@@ -23,6 +24,7 @@ import { QuickAdd } from './components/quick-add';
 import { NewTaskPage, placeOf, useNewTaskPage } from './components/new-task-page';
 import { finishNew, useUnsorted } from './components/new-task-help';
 import { Reminders } from './components/reminders';
+import { VoiceWindow } from './components/voice';
 import { DataProvider, useData } from './data';
 import { useAppearance } from './lib/appearance-store';
 import { openOf } from './lib/filing';
@@ -110,6 +112,7 @@ function Shell() {
   const path = place.pathname;
   const [find, setFind] = useState(false);
   const [add, setAdd] = useState(false);
+  const [speak, setSpeak] = useState(false);
   const toPage = useNewTaskPage();
   const addOne = () => (toPage ? toPage() : setAdd(true));
   const s = useSyncExternalStore(onSyncState, getSyncState);
@@ -168,6 +171,10 @@ function Shell() {
       if (e.key === 'n') {
         e.preventDefault();
         setAdd(true);
+      }
+      if (e.key === 'v') {
+        e.preventDefault();
+        setSpeak(true);
       }
       if (e.key === '/') {
         e.preventDefault();
@@ -239,6 +246,10 @@ function Shell() {
       <nav className="rail" aria-label="Main">
         <img src="/icon.svg" alt="Reminder Notebook" />
         {links.map(link)}
+        <button title="Speak (V)" onClick={() => setSpeak(true)}>
+          <Mic size={21} />
+          Speak
+        </button>
         <span className="gap" />
         {/* Syncing goes by itself, so it shows only when it cannot. */}
         {(s.phase === 'offline' || s.phase === 'error') && (
@@ -276,6 +287,11 @@ function Shell() {
         </button>
       </nav>
       {ADDS_TASKS.test(path) && (
+        <button className="fab speak" aria-label="Speak" onClick={() => setSpeak(true)}>
+          <Mic size={24} />
+        </button>
+      )}
+      {ADDS_TASKS.test(path) && (
         <button className="fab" aria-label="New task" onClick={addOne}>
           <Plus size={26} />
         </button>
@@ -295,6 +311,15 @@ function Shell() {
         />
       )}
       <NewTaskPage />
+      {speak && (
+        <VoiceWindow
+          onClose={() => setSpeak(false)}
+          onOpen={(id) => {
+            setSpeak(false);
+            go(placeOf(path, id));
+          }}
+        />
+      )}
       {add && (
         <Modal title="New task" onClose={() => setAdd(false)}>
           <QuickAdd

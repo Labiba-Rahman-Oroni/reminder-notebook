@@ -46,6 +46,7 @@ const PRIORITY_CHOICES = PRIORITIES.map((p): Choice<Priority> => [
 const KEYS: [string, string][] = [
   ['⌘K or /', 'Search everything'],
   ['N', 'New task'],
+  ['V', 'Speak'],
   ['⌘Z, ⇧⌘Z', 'Undo, redo'],
   ['⌘S', 'Sync now'],
   ['⌘-click, ⇧-click', 'Select several tasks'],
