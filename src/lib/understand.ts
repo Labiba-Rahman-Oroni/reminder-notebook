@@ -55,21 +55,25 @@ const LOAN: [string, string][] = [
   ['ফিজিক্স', 'Physics'],
   ['কেমিস্ট্রি', 'Chemistry'],
   ['বায়োলজি', 'Biology'],
-  ['হিস্ট্রি|হিস্টোরি', 'History'],
+  ['হিস্ট্রি|হিস্টোরি|হিস্টরি|হিস্ট্রী', 'History'],
+  ['অর্গানিক', 'Organic'],
+  ['ডা?টা স্ট্রাকচারস?|ডেটা স্ট্রাকচারস?', 'Data Structure'],
+  ['অ্যালগরিদম|এলগরিদম|আলগরিদম|অ্যালগোরিদম', 'Algorithm'],
+  ['ডা?টাবেজ|ডা?টাবেস|ডেটাবেজ|ডেটাবেস', 'Database'],
+  ['ক্যালকুলাস', 'Calculus'],
   ['ইকোনমিক্স', 'Economics'],
   ['স্ট্যাটিস্টিক্স', 'Statistics'],
   ['একাউন্টিং|অ্যাকাউন্টিং', 'Accounting'],
   ['প্রোগ্রামিং|প্রগ্রামিং', 'Programming'],
-  ['সিএসই|সি এস ই', 'CSE'],
   ['স্পি?কিং|স্পীকিং', 'speaking'],
   ['রাইটিং', 'writing'],
   ['লিসেনিং', 'listening'],
   ['রিডিং', 'reading'],
   ['গ্রামার', 'grammar'],
-  ['এক্সাম|এগজাম|ইক্সাম', 'exam'],
+  ['এক্সামস?|এগজাম|ইক্সাম|একজাম|এক্জাম', 'exam'],
   ['টেস্ট', 'test'],
   ['কুইজ', 'quiz'],
-  ['ভাইভা', 'viva'],
+  ['ভাইভা|ভাইবা', 'viva'],
   ['মিডটার্ম|মিড টার্ম', 'midterm'],
   ['ফাইনাল', 'final'],
   ['অ্যা?সাইনমেন্ট|এসাইনমেন্ট|এ্যাসাইনমেন্ট|আসাইনমেন্ট', 'assignment'],
@@ -94,6 +98,11 @@ const LOAN: [string, string][] = [
   ['অ্যাফার্মেটিভ|এফার্মেটিভ|অ্যাফারমেটিভ', 'affirmative'],
   ['নেগেটিভ', 'negative'],
   ['সেন্টেন্স', 'sentence'],
+  ['টুমরো|টুমোরো|টুমরোও', 'tomorrow'],
+  ['টুডে', 'today'],
+  ['ইজ|ইস', 'is'],
+  ['মাই', 'my'],
+  ['হ্যালো|হেলো', 'hello'],
   ['সানডে', 'sunday'],
   ['মানডে|মনডে', 'monday'],
   ['টুইসডে|টিউসডে', 'tuesday'],
@@ -105,6 +114,120 @@ const LOAN: [string, string][] = [
 ];
 const LOANS = LOAN.map(([b, e]) => [rx(b, 'giu'), e] as const);
 
+/** Departments in course codes, and the names of the letters in Bangla. */
+const DEPARTMENTS =
+  'CSE|CSC|EEE|ECE|ETE|ICE|SWE|MAT|MATH|PHY|CHE|CHEM|BIO|ENG|BUS|BBA|ECO|STA|STAT|ACT|FIN|MGT|MKT|HRM|HIS|SOC|PSY|LAW|ANT|PHR|ENV'.split(
+    '|',
+  );
+/** These are no words of their own, so they are codes even without a number. */
+const SPELT = ['CSE', 'CSC', 'EEE', 'ECE'];
+const LETTERS: Record<string, string> = {};
+for (const [i, name] of 'এ|বি|সি|ডি|ই|এফ|জি|এইচ|আই|জে|কে|এল|এম|এন|ও|পি|কিউ|আর|এস|টি|ইউ|ভি|ডাব্লিউ|এক্স|ওয়াই|জেড'
+  .split('|')
+  .entries())
+  LETTERS[nfc(name)] = String.fromCharCode(65 + i);
+const LETTER = Object.keys(LETTERS)
+  .sort((a, b) => b.length - a.length)
+  .join('|');
+const LETTER_RUN = rx(`(?!এই(?![${EDGE}]))(?:(?:${LETTER})[\\s.-]*){1,4}(?:${LETTER})`, 'giu');
+const SHORT: [RegExp, string][] = (
+  [
+    ['ম্যাট|ম্যাথ|math', 'MAT'],
+    ['ইকো', 'ECO'],
+    ['স্ট্যাট|স্ট্যাটস', 'STA'],
+    ['ফাই|ফিজ', 'PHY'],
+    ['বায়ো', 'BIO'],
+    ['ইং', 'ENG'],
+    ['বাস', 'BUS'],
+  ] as const
+).map(([b, code]) => [rx(`(?:${b})(?=[\\s-]*\\d{3}(?!\\d))`, 'giu'), code]);
+const DIGIT_WORDS =
+  'zero oh জিরো শূন্য|one ওয়ান এক|two to too টু দুই|three থ্রি তিন|four ফোর চার|five ফাইভ পাঁচ|six সিক্স ছয়|seven সেভেন সাত|eight এইট আট|nine নাইন নয়'
+    .split('|')
+    .map((w) => w.split(' ').map(nfc));
+const digitOf = (w: string) =>
+  /^\d$/.test(w) ? w : String(DIGIT_WORDS.findIndex((d) => d.includes(w.toLowerCase())));
+const ONE = `(?:${DIGIT_WORDS.flat().join('|')}|\\d)`;
+/** What follows "four" in "four twenty three" and "চারশো" in "চারশো তেইশ". */
+const TENS =
+  'twenty টোয়েন্টি টুয়েন্টি|thirty থার্টি|forty ফোর্টি|fifty ফিফটি|sixty সিক্সটি|seventy সেভেন্টি|eighty এইটি|ninety নাইনটি'
+    .split('|')
+    .map((w) => w.split(' ').map(nfc));
+const CODE_BEFORE = `(?<=(?<![${EDGE}])(?:${DEPARTMENTS.join('|')})[\\s-]*)`;
+const SAID_DIGITS = new RegExp(`${CODE_BEFORE}(${ONE})[\\s-]+(${ONE})[\\s-]+(${ONE})(?![${EDGE}])`, 'giu');
+const SAID_TENS = new RegExp(
+  `${CODE_BEFORE}(${ONE})[\\s-]+(${TENS.flat().join('|')})(?:[\\s-]+(${ONE}))?(?![${EDGE}])`,
+  'giu',
+);
+const SAID_HUNDREDS = new RegExp(
+  `${CODE_BEFORE}(${ONE})\\s*(?:শো|শ|hundred(?: and)?)(?:\\s+([${EDGE}]+))?(?![${EDGE}])`,
+  'giu',
+);
+/** From 1 to 99, as in "চারশো তেইশ". */
+const COUNT =
+  'এক দুই তিন চার পাঁচ ছয় সাত আট নয় দশ এগারো বারো তেরো চৌদ্দ পনেরো ষোলো সতেরো আঠারো উনিশ বিশ একুশ বাইশ তেইশ চব্বিশ পঁচিশ ছাব্বিশ সাতাশ আটাশ ঊনত্রিশ ত্রিশ একত্রিশ বত্রিশ তেত্রিশ চৌত্রিশ পঁয়ত্রিশ ছত্রিশ সাঁইত্রিশ আটত্রিশ ঊনচল্লিশ চল্লিশ একচল্লিশ বিয়াল্লিশ তেতাল্লিশ চুয়াল্লিশ পঁয়তাল্লিশ ছেচল্লিশ সাতচল্লিশ আটচল্লিশ ঊনপঞ্চাশ পঞ্চাশ একান্ন বায়ান্ন তিপ্পান্ন চুয়ান্ন পঞ্চান্ন ছাপ্পান্ন সাতান্ন আটান্ন ঊনষাট ষাট একষট্টি বাষট্টি তেষট্টি চৌষট্টি পঁয়ষট্টি ছেষট্টি সাতষট্টি আটষট্টি ঊনসত্তর সত্তর একাত্তর বাহাত্তর তিয়াত্তর চুয়াত্তর পঁচাত্তর ছিয়াত্তর সাতাত্তর আটাত্তর ঊনআশি আশি একাশি বিরাশি তিরাশি চুরাশি পঁচাশি ছিয়াশি সাতাশি আটাশি ঊননব্বই নব্বই একানব্বই বিরানব্বই তিরানব্বই চুরানব্বই পঁচানব্বই ছিয়ানব্বই সাতানব্বই আটানব্বই নিরানব্বই'
+    .split(' ')
+    .map(nfc);
+const TYPED_CODE = new RegExp(
+  `(?<![${EDGE}])(${DEPARTMENTS.map((d) => [...d].join('[.\\s]*')).join('|')})[\\s-]*(\\d{3})(?!\\d)`,
+  'giu',
+);
+const TYPED_SPELT = new RegExp(
+  `(?<![${EDGE}])(${SPELT.map((d) => [...d].join('[.\\s]*')).join('|')})(?![${EDGE}])`,
+  'giu',
+);
+/** "সি এস ই ফোর টু থ্রি", "see SE 423" and "cse423" are all CSE 423. */
+function codes(text: string): string {
+  let s = text
+    .replace(rx('(?:see|sea) s\\.? ?e', 'giu'), 'CSE')
+    .replace(rx('triple e|ট্রিপল ই', 'giu'), 'EEE')
+    .replace(LETTER_RUN, (all: string, at: number, whole: string) => {
+      const names = [...all.matchAll(new RegExp(LETTER, 'gu'))];
+      const word = names.map((m) => LETTERS[m[0]]).join('');
+      const numbered = new RegExp(`^[\\s-]*(?:\\d{3}|${ONE}(?:শো|শ|[\\s-]))`, 'iu').test(
+        whole.slice(at + all.length),
+      );
+      // Only the end may be the code, as in "ক্লাস এ সিএসই".
+      for (const [n, m] of names.entries()) {
+        const end = word.slice(n);
+        if (n && !/[\s.-]/.test(all[m.index - 1]!)) continue;
+        if (SPELT.includes(end) || (numbered && DEPARTMENTS.includes(end)))
+          return all.slice(0, m.index) + end;
+      }
+      return numbered && word.length > 2 && /^[\s-]*\d{3}/.test(whole.slice(at + all.length)) ? word : all;
+    });
+  for (const [r, code] of SHORT) s = s.replace(r, code);
+  return s
+    .replace(TYPED_SPELT, (c) => c.replace(/[.\s]/g, '').toUpperCase())
+    .replace(SAID_DIGITS, (_, a, b, c) => digitOf(a) + digitOf(b) + digitOf(c))
+    .replace(
+      SAID_TENS,
+      (_, a, t, c) =>
+        digitOf(a) + (TENS.findIndex((w) => w.includes(t.toLowerCase())) + 2) + (c ? digitOf(c) : '0'),
+    )
+    .replace(SAID_HUNDREDS, (all, a, b) => {
+      if (!b) return `${digitOf(a)}00`;
+      const n = /^\d{1,2}$/.test(b)
+        ? Number(b)
+        : (SMALL[b.toLowerCase()] ?? (COUNT.indexOf(b) + 1 || undefined));
+      return n === undefined ? `${digitOf(a)}00 ${b}` : digitOf(a) + String(n).padStart(2, '0');
+    })
+    .replace(TYPED_CODE, (_, d, n) => `${d.replace(/[.\s]/g, '').toUpperCase()} ${n}`);
+}
+/** What is said to the phone or to pass the time, and is no part of a plan. */
+const TALK = [
+  rx(
+    '(?:do|can|could) you (?:listen(?: to)?|hear|understand)(?: me)?|are you (?:listening|there)|listen to me|no worries|never ?mind|শুনতে (?:পাচ্ছো|পাচ্ছ|পাচ্ছেন|পাও|পারছো|পারতেছো|পাইতেছো)|(?:আমার কথা )?(?:শুনছো|শুনতেছো|শুনতেসো)|um+|uh+|hmm+|উম+',
+    'giu',
+  ),
+  /^[\s,.!?]*(?:(?:hello|hey|hi|okay|ok|actually|আচ্ছা|thank you|thanks|ধন্যবাদ)(?![\p{L}\p{M}])[\s,.!?]*)+/iu,
+  /[\s,.!?]*(?:thank you|thanks|ধন্যবাদ|ওকে)[\s,.!?]*$/iu,
+];
+const quiet = (text: string) =>
+  TALK.reduce((s, r) => s.replace(r, ' '), text)
+    .replace(/\s+/g, ' ')
+    .trim();
+
 /** The same words in one spelling: Latin digits, one form of each letter, English words in English. */
 export function plain(text: string): string {
   let s = nfc(text)
@@ -113,7 +236,7 @@ export function plain(text: string): string {
     .replace(/[’‘]/g, "'")
     .replace(/\b([ap])\s?\.\s?m\b\.?/gi, '$1m');
   for (const [r, e] of LOANS) s = s.replace(r, e);
-  return s.replace(/\s+/g, ' ').trim();
+  return codes(s).replace(/\s+/g, ' ').trim();
 }
 
 const SMALL: Record<string, number> = {};
@@ -466,7 +589,7 @@ const FILLER = [
   "(?:need|have|got|want) to|must|gotta|don't (?:let me )?forget(?: to)?|remember to",
   '(?:is|are|will be|be|by|going to be|happening|scheduled|has been|have been|starts?|starting|have|got|due|also|again|too)',
   '(?:my|our|a|an|the|some|upcoming|next)',
-  '(?:আমার|আমাদের|আমি|আমরা|একটা|একটি|একখান|আছে|হবে|থাকবে|তারিখ|তারিখে|তারিখের|দিন|সময়|দিকে|এর|এ|তে|যে|লাগবে)',
+  '(?:আমার|আমাদের|আমি|আমরা|একটা|একটি|একখান|আছে|হবে|থাকবে|তারিখ|তারিখে|তারিখের|দিন|সময়|দিকে|এর|এ|এই|তে|যে|লাগবে)',
   '(?:ভাই|আপু|তো|একদম|মধ্যে|ভিতরে|bhai|apu|te|ta|tar|moddhe|tarikh)',
   `(?:${TEACHER})\\s+(?:will|is going to)\\s+(?:take|give|hold)`,
   '(?:amar|amader|ami|ekta|ache|achhe|hobe|thakbe)',
@@ -507,6 +630,35 @@ const SKILL = `${EXAM}|speaking|writing|reading|listening|oral|written|practical
 function subjectOf(title: string): string | null {
   const s = trimmed(title.replace(rx(SKILL, 'giu'), ' '));
   return s && s.split(' ').length <= 4 ? titled(s) : null;
+}
+
+const COURSE = `(?:${DEPARTMENTS.join('|')}|[A-Z]{3,4}) \\d{3}`;
+/** Subjects that are known by name. Others work too; these help to tell the name from the words around it. */
+const SUBJECTS =
+  'French|English|Bangla|Math|Physics|Chemistry|Organic Chemistry|Biology|History|Economics|Statistics|Accounting|Programming|Data Structures?|Algorithms?|Database|Calculus|Geography|Philosophy|Psychology|Sociology|Finance|Marketing|Management|ICT|বাংলা|ইংরেজি|গণিত|অংক|অঙ্ক|ইতিহাস|পদার্থবিজ্ঞান|পদার্থ|রসায়ন|জীববিজ্ঞান|ভূগোল|অর্থনীতি|পরিসংখ্যান|হিসাববিজ্ঞান|দর্শন|ধর্ম';
+const KNOWN = rx(`${COURSE}|${SUBJECTS}`);
+/** "Exam CSE 423" is the CSE 423 Exam, and of a long sentence only the words about the exam are its name. */
+function named(title: string): string {
+  const known = KNOWN.exec(title);
+  if (!known) return title;
+  const [name] = known;
+  const before = title.slice(0, known.index).trim();
+  const after = title.slice(known.index + name.length).trim();
+  const kinds = `(?:(?:${SKILL})(?![${EDGE}])\\s*)+`;
+  const early = new RegExp(`(?<![${EDGE}])${kinds}(?:(?:of|on|for)\\s*)?$`, 'iu').exec(before);
+  if (early && !rx(SKILL).test(after)) {
+    const type = trimmed(early[0]);
+    return titled(trimmed(`${name} ${after} ${type}`));
+  }
+  return before.split(' ').length > 2 && rx(SKILL).test(after) ? titled(`${name} ${after}`) : title;
+}
+/** How much of a plan can be read from these words. The best of several guesses at what was said has the most. */
+export function sense(text: string, now = new Date()): number {
+  const s = plain(text);
+  const day = cutDay(s, dayKey(now));
+  return [isExam(s) || isDeadline(s) || isEvent(s), KNOWN.test(s), !!day, !!cutClock(day?.rest ?? s)].filter(
+    Boolean,
+  ).length;
 }
 
 /** "for the physics exam", "physics পরীক্ষার জন্য": which exam a topic is for, and the text without it. */
@@ -592,7 +744,8 @@ function itemIn(text: string, now: Date): Item & { named: boolean } {
       rx('(?:জমা|submit)?\\s*(?:দিতে হবে|করতে হবে|korte hobe|dite hobe)|to submit', 'giu'),
       ' ',
     );
-  const title = nameOf(rest, todo && kind === 'task');
+  const name = nameOf(rest, todo && kind === 'task');
+  const title = kind === 'task' ? name : named(name);
   return {
     kind,
     title,
@@ -617,7 +770,7 @@ function apart(text: string, today: string): string[] {
 export function understand(text: string, now = new Date()): Understood {
   const said = text.replace(/\s+/g, ' ').trim();
   const out: Understood = { said, items: [], topics: [], about: null, done: null };
-  const s = plain(said);
+  const s = quiet(plain(said));
   const { rest, before } = cutReminders(s);
   const today = dayKey(now);
   for (const t of thoughts(rest)) {

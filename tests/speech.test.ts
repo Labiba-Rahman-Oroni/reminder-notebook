@@ -59,3 +59,19 @@ it('says what is wrong', async () => {
   await Promise.resolve();
   expect(on.trouble).toHaveBeenLastCalledWith('unsupported');
 });
+it('takes another guess when it makes a plan and the first does not', () => {
+  const heard = (...guesses: string[]) => {
+    on.end.mockClear();
+    const ear = listen('en', on);
+    const r = Object.assign(
+      guesses.map((transcript) => ({ transcript })),
+      { isFinal: true },
+    );
+    Fake.all.at(-1)!.onresult!({ resultIndex: 0, results: [r] });
+    ear.finish();
+    return on.end.mock.calls[0]![0] as string;
+  };
+  expect(heard('no worries history exam', 'tomorrow is my history exam')).toBe('tomorrow is my history exam');
+  expect(heard('history exam on Sunday', 'history exam on Monday')).toBe('history exam on Sunday');
+  expect(heard('see SE 423 exam on Sunday')).toBe('CSE 423 exam on Sunday');
+});

@@ -1,4 +1,6 @@
 /** Listens with the browser's own speech recognition. In Chrome the sound goes to Google to be turned into text. */
+import { plain, sense } from './understand';
+
 export type Lang = 'bn' | 'en';
 /** What the recogniser expects. English as it is spoken in South Asia also suits a Bangladeshi accent. */
 const CODES: Record<Lang, string> = { bn: 'bn-BD', en: 'en-IN' };
@@ -10,6 +12,7 @@ type Recogniser = {
   lang: string;
   continuous: boolean;
   interimResults: boolean;
+  maxAlternatives: number;
   onresult: ((e: { resultIndex: number; results: { length: number; [i: number]: Result } }) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
@@ -23,6 +26,18 @@ const maker = (): Maker | undefined => {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition;
 };
 export const canListen = () => !!maker();
+
+/** The guess that says most about a plan. The recogniser's own favourite comes first and wins when they are equal. */
+function best(r: Result): string {
+  let pick = r[0]!.transcript;
+  if (!r.isFinal || !(r.length > 1)) return pick.trim();
+  let most = sense(pick);
+  for (let i = 1; i < r.length; i += 1) {
+    const n = sense(r[i]!.transcript);
+    if (n > most) [pick, most] = [r[i]!.transcript, n];
+  }
+  return pick.trim();
+}
 
 const TROUBLES: Record<string, Trouble> = {
   'not-allowed': 'blocked',
@@ -66,7 +81,7 @@ export function listen(
     if (over) return;
     const heard = text();
     close();
-    if (heard) on.end(heard);
+    if (heard) on.end(plain(heard));
     else on.trouble('silent');
   };
   const wait = (ms: number) => {
@@ -77,18 +92,19 @@ export function listen(
     rec = new Make();
     rec.lang = CODES[lang];
     rec.interimResults = true;
+    rec.maxAlternatives = 5;
     rec.continuous = !/android/i.test(globalThis.navigator?.userAgent ?? '');
     rec.onresult = (e) => {
       // All of this round is read anew each time: some phones send a sentence again with every word.
       const parts: string[] = [];
       for (let i = 0; i < e.results.length; i += 1) {
-        const said = e.results[i]![0]!.transcript.trim();
+        const said = best(e.results[i]!);
         const last = parts.at(-1);
         if (last !== undefined && said.startsWith(last)) parts[parts.length - 1] = said;
         else if (said) parts.push(said);
       }
       now = parts.join(' ');
-      on.words(text());
+      on.words(plain(text()));
       wait(PAUSE);
     };
     rec.onerror = ({ error }) => {
@@ -96,7 +112,7 @@ export function listen(
       const heard = text();
       close();
       // What was heard before the connection broke still counts.
-      if (heard) on.end(heard);
+      if (heard) on.end(plain(heard));
       else on.trouble(TROUBLES[error] ?? 'failed');
     };
     rec.onend = () => {

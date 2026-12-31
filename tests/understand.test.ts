@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { answered, type Item, missing, understand } from '@/lib/understand';
+import { addDays, dayKey } from '@/lib/dates';
+import { answered, type Item, missing, plain, understand } from '@/lib/understand';
 
 // A Thursday, at ten in the morning.
 const now = new Date(2026, 11, 31, 10, 0);
@@ -144,5 +145,47 @@ describe('questions', () => {
     expect(missing(then(i, 'হ্যাঁ'), now)).toBeNull();
     expect(then(i, 'January 28')).toMatchObject({ day: '2027-01-28', far: false });
     expect(asks('I have a quiz today at 8 am')).toBe('past');
+  });
+});
+
+describe('words as Chrome really hears them', () => {
+  const read = (text: string) => {
+    const i = one(text);
+    return [i.title, i.day];
+  };
+  it('leaves small talk out of the name, and asks about the exam alone', () => {
+    const i = one('Hello do you listen to me no worries history exam');
+    expect([i.title, i.subject, missing(i, now)]).toEqual(['History Exam', 'History', 'date']);
+  });
+  it.each([
+    ['হ্যালো, টুমরো ইস মাই হিস্ট্রি এক্সাম।', 'History Exam', 1],
+    ['Hello, tomorrow is my history exam', 'History Exam', 1],
+    ['হিস্ট্রি এক্সাম আমার এই পরশুদিন', 'History Exam', 2],
+    ['অর্গানিক কেমিস্ট্রি ভাইবা কাল', 'Organic Chemistry Viva', 1],
+    ['ডাটা স্ট্রাকচার ল্যাব এক্সাম আগামীকাল', 'Data Structure Lab Exam', 1],
+    ['MAT 120 quiz tomorrow', 'MAT 120 Quiz', 1],
+    ['ম্যাট ১২০ কুইজ আগামীকাল', 'MAT 120 Quiz', 1],
+    ['ই ই ই ২০১ মিডটার্ম আগামীকাল', 'EEE 201 Midterm', 1],
+  ])('%s', (text, title, days) => {
+    expect(read(text)).toEqual([title, addDays(dayKey(now), days)]);
+  });
+  it.each([
+    'রবিবার এক্সাম আমার এই সিএসই 423',
+    'রবিবার এক্সাম আমার এই সি এস ই ৪২৩',
+    'রবিবার সিএসই ফোর টু থ্রি এক্সাম',
+    'রবিবার আমার সিএসই চারশো তেইশ এক্সাম',
+    'my CSE four two three exam is on Sunday',
+    'my c s e 4 2 3 exam is on sunday',
+    'my cse four twenty three exam is on Sunday',
+    'my see SE 423 exam is on Sunday',
+    'exam of cse423 on Sunday',
+  ])('CSE 423 on Sunday: %s', (text) => {
+    expect(read(text)).toEqual(['CSE 423 Exam', '2027-01-03']);
+  });
+  it('leaves ordinary words alone', () => {
+    expect(plain('আমি আর কে যাবো')).toBe('আমি আর কে যাবো');
+    expect(plain('see you at the bus at 5')).toBe('see you at the bus at 5');
+    expect(plain('এই ই মেইল')).toBe('এই ই মেইল');
+    expect(one('Remind me to say hello to Mitu tomorrow').title).toBe('Say Hello to Mitu');
   });
 });
