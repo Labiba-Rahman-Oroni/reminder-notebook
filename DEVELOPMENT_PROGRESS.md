@@ -11,6 +11,8 @@ Last updated: 31 December 2026
 | Voice in Bangla and English | `src/lib/understand.ts`, `src/lib/voice.ts`, `src/components/voice.tsx` | Tests, simulated speech |
 | Automatic reminders 1 day and 5 hours before | `src/lib/reminders.ts`, `server/remind.ts` | Tests |
 | To do, In progress, Done | `src/lib/tasks.ts`, `src/components/task-detail.tsx`, `20261231020000_in_progress.sql` | Tests, practice database, browser |
+| A large Speak button on the laptop too | `src/app.tsx`, `src/styles.css` | Browser |
+| Pastel look: cream, lilac and mauve, Poppins letters, new icon colours; light all day unless changed in Settings | `src/styles.css`, `src/lib/appearance.ts`, `public/` | Tests, browser |
 
 ## Still to check on the real devices
 
@@ -22,7 +24,6 @@ Last updated: 31 December 2026
 ## Still to do
 
 - [ ] Look at the 7 security warnings that `npm install` shows
-- [ ] Blue as the main colour
 - [ ] Protect lists, habits and settings against old offline changes too
 
 ## Good to know

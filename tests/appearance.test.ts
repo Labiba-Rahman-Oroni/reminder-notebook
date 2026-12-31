@@ -13,12 +13,21 @@ import {
 } from '@/lib/appearance';
 
 const at = (hhmm: string, day = 25) => new Date(`2026-12-${day}T${hhmm}:00`);
-const with_ = (p: Partial<Appearance>): Appearance => ({ ...D, ...p });
+/** The schedule, which is a choice now: light is the default. */
+const AUTO: Appearance = { ...D, mode: 'auto' };
+const with_ = (p: Partial<Appearance>): Appearance => ({ ...AUTO, ...p });
 
 describe('light or dark', () => {
+  it('is light at any hour until something else is chosen', () => {
+    expect(['00:00', '12:00', '23:59'].map((t) => schemeAt(D, at(t), 'dark'))).toEqual([
+      'light',
+      'light',
+      'light',
+    ]);
+  });
   it('is light from 07:00 and dark from 19:00', () => {
     const got = ['00:00', '06:59', '07:00', '12:00', '18:59', '19:00', '23:59'].map((t) =>
-      schemeAt(D, at(t), 'light'),
+      schemeAt(AUTO, at(t), 'light'),
     );
     expect(got).toEqual(['dark', 'dark', 'light', 'light', 'light', 'dark', 'dark']);
   });
@@ -38,17 +47,17 @@ describe('light or dark', () => {
     expect(schemeAt(with_({ mode: 'dark' }), at('12:00'), 'light')).toBe('dark');
   });
   it('knows when it changes next', () => {
-    expect(nextSwitch(D, at('12:00'))).toEqual(at('19:00'));
-    expect(nextSwitch(D, at('19:00'))).toEqual(at('07:00', 26));
+    expect(nextSwitch(AUTO, at('12:00'))).toEqual(at('19:00'));
+    expect(nextSwitch(AUTO, at('19:00'))).toEqual(at('07:00', 26));
     expect(nextSwitch(with_({ mode: 'dark' }), at('12:00'))).toBeNull();
     expect(nextSwitch(with_({ nightStart: '07:00' }), at('12:00'))).toBeNull();
   });
   it('switches by hand until the next scheduled change', () => {
-    const dark = toggled(D, at('12:00'), 'light');
+    const dark = toggled(AUTO, at('12:00'), 'light');
     expect(schemeAt(dark, at('18:59'), 'light')).toBe('dark');
     expect(schemeAt(dark, at('07:30', 26), 'light')).toBe('light');
     // A second press goes back to the schedule.
-    expect(toggled(dark, at('12:05'), 'light')).toEqual(D);
+    expect(toggled(dark, at('12:05'), 'light')).toEqual(AUTO);
     expect(toggled(with_({ mode: 'light' }), at('12:00'), 'light')).toEqual(with_({ mode: 'dark' }));
   });
   it('replaces damaged settings with the defaults', () => {
@@ -87,10 +96,12 @@ describe('the first paint', () => {
       { mode: 'light' },
       { mode: 'dark' },
       { mode: 'system' },
-      { dayStart: '09:30', nightStart: '01:00' },
-      { nightStart: '07:00' },
-      { dayStart: 'soon' },
+      { mode: 'auto' },
+      { mode: 'auto', dayStart: '09:30', nightStart: '01:00' },
+      { mode: 'auto', nightStart: '07:00' },
+      { mode: 'auto', dayStart: 'soon' },
       { override: override('dark') },
+      { mode: 'auto', override: override('dark') },
       { mode: 'system', override: override('light') },
     ];
     for (const s of settings)

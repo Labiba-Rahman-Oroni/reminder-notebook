@@ -1,5 +1,5 @@
 /**
- * Light by day, dark in the evening. The choice belongs to the device and is not synced: a phone on the
+ * Always light, unless the person picks dark or a schedule. The choice belongs to the device and is not synced: a phone on the
  * night stand and a monitor at a desk can differ. public/theme.js repeats `schemeAt` for the first paint,
  * before the app has loaded; a test keeps the two in step.
  */
@@ -16,14 +16,14 @@ export type Appearance = {
   override: { scheme: Scheme; until: string } | null;
 };
 export const DEFAULT_APPEARANCE: Appearance = {
-  mode: 'auto',
+  mode: 'light',
   dayStart: '07:00',
   nightStart: '19:00',
   override: null,
 };
 export const APPEARANCE_KEY = 'smartday-appearance';
 /** The page colour of each scheme, for the browser's own bars. Same as --paper in styles.css. */
-export const PAPER: Record<Scheme, string> = { light: '#f4f5fa', dark: '#0c1020' };
+export const PAPER: Record<Scheme, string> = { light: '#fbf2e9', dark: '#211c25' };
 
 const HHMM = /^([01]\d|2[0-3]):([0-5]\d)$/;
 const minutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3));

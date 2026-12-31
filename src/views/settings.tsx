@@ -103,8 +103,9 @@ export function SettingsPage() {
       </nav>
       <div className="scroll" style={{ paddingTop: 16 }}>
         <div style={{ maxWidth: 720 }}>
-          <Title kicker="Settings" title={PARTS.find(([id]) => id === part)?.[1] ?? 'Look'} />
-          <div style={{ height: 10 }} />
+          <header className="head">
+            <Title kicker="Settings" title={PARTS.find(([id]) => id === part)?.[1] ?? 'Look'} />
+          </header>
           {body[part] ?? body.look}
         </div>
       </div>

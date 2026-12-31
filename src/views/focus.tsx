@@ -298,12 +298,12 @@ export function FocusPage() {
         createPortal(
           <div
             style={{
-              font: '650 34px Geist, system-ui',
+              font: '600 34px Poppins, Geist, system-ui',
               display: 'grid',
               placeItems: 'center',
               height: '100vh',
               margin: -8,
-              background: '#151a2d',
+              background: '#282729',
               color: '#fff',
               textAlign: 'center',
             }}

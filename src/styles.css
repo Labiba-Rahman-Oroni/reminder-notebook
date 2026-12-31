@@ -1,4 +1,22 @@
 @font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins-latin-600-normal.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+@font-face {
   font-family: 'Geist';
   src: url('/fonts/geist-1.10.woff2') format('woff2');
   font-weight: 100 900;
@@ -12,30 +30,35 @@
 }
 /* The Daylight design system, shared with Kairos. Every colour in the app comes from here. */
 :root {
-  --paper: #f4f5fa;
-  --card: #ffffff;
-  --sunk: #eceef6;
-  --line: #e2e5ef;
-  --ink: #151a2d;
-  --on-ink: #ffffff;
-  --soft: #5a6177;
-  --faint: #8e95a9;
-  --brand: #0f766e;
+  /* Around the page on a wide screen, the page itself, and the lilac panel at its top. */
+  --frame: #d9cdda;
+  --paper: #fbf2e9;
+  --hero: #ebd1ed;
+  --hero-a: #f1deee;
+  --hero-b: #e3c8e8;
+  --card: #fffdfb;
+  --sunk: #f4e8e2;
+  --line: #eaddd8;
+  --ink: #282729;
+  --on-ink: #fffdfb;
+  --soft: #5a525c;
+  --faint: #948a96;
+  --brand: #7b3f8c;
   --brand-ink: #ffffff;
-  --tint: #ddf6f0;
-  --marker: #a8f0de;
-  --on-ink-link: #a8f0de;
-  --sun: #9a5b0a;
-  --late: #be2f49;
-  --late-soft: #fde6ea;
-  --q1: #be2f49;
-  --q2: #5b45c9;
-  --q3: #9a5b0a;
-  --q4: #4a6280;
-  --q1-soft: #ffe5ea;
-  --q2-soft: #ece8ff;
-  --q3-soft: #fff0d6;
-  --q4-soft: #e6eef8;
+  --tint: #f0dcf1;
+  --marker: #e3c0e8;
+  --on-ink-link: #ebd1ed;
+  --sun: #8a5209;
+  --late: #b02a4c;
+  --late-soft: #fbdfe3;
+  --q1: #b02a4c;
+  --q2: #6245b5;
+  --q3: #8a5209;
+  --q4: #43607f;
+  --q1-soft: #fbdfe3;
+  --q2-soft: #e8e0fa;
+  --q3-soft: #fbe8c8;
+  --q4-soft: #deeaf5;
   --p5: var(--q1);
   --p3: var(--q2);
   --p1: var(--q4);
@@ -43,67 +66,65 @@
   --put1: var(--soft);
   --put2: var(--sun);
   --put3: var(--late);
-  --chart: #14857b;
-  --glow-a: #9ff0dd80;
-  --glow-b: #d8ccff66;
-  --dots: #151a2d;
-  --veil: #151a2d52;
-  --rest: 0 1px 2px #151a2d0a, 0 10px 28px -16px #151a2d2e;
-  --shadow: 0 2px 6px #151a2d0f, 0 22px 48px -20px #151a2d47;
-  --ring: 0 0 0 4px #0f766e29;
-  --r: 14px;
+  --chart: #9a5fab;
+  --veil: #2827294d;
+  --rest: 0 1px 2px #4b2f4f0a, 0 10px 26px -18px #4b2f4f33;
+  --shadow: 0 2px 6px #4b2f4f0f, 0 22px 48px -20px #4b2f4f4d;
+  --ring: 0 0 0 4px #7b3f8c29;
+  --r: 20px;
   /* Corners of what is pressed, of its small kin, and of a task on a calendar. */
-  --r-btn: 10px;
-  --r-small: 8px;
-  --r-block: 5px;
+  --r-btn: 99px;
+  --r-small: 99px;
+  --r-block: 8px;
   --rail: 76px;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   font:
-    15px/1.45 'Geist',
+    14.5px/1.5 'Poppins',
+    'Geist',
     system-ui,
     -apple-system,
     'Segoe UI',
     sans-serif;
-  font-feature-settings: 'ss01', 'cv11';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --paper: #0c1020;
-  --card: #151a2c;
-  --sunk: #1e2439;
-  --line: #262d45;
-  --ink: #edf0f8;
-  --on-ink: #0c1020;
-  --soft: #a6aec4;
-  --faint: #6f7790;
-  --brand: #5ee0c8;
-  --brand-ink: #06201c;
-  --tint: #12302e;
-  --marker: #1f5a52;
-  --on-ink-link: #0f766e;
-  --sun: #f5c470;
-  --late: #ff8fa3;
+  --frame: #17131a;
+  --paper: #211c25;
+  --hero: #3d2d44;
+  --hero-a: #48364f;
+  --hero-b: #35273c;
+  --card: #2b2430;
+  --sunk: #362d3c;
+  --line: #41364a;
+  --ink: #f8eff4;
+  --on-ink: #282729;
+  --soft: #c0b2c4;
+  --faint: #8d7f93;
+  --brand: #e3b7ea;
+  --brand-ink: #2c1833;
+  --tint: #49344f;
+  --marker: #6b4875;
+  --on-ink-link: #7b3f8c;
+  --sun: #f3c98b;
+  --late: #ff9fb2;
   /* The red for text is a pink here. A bar has to be a red. */
   --put3: #d0324b;
-  --late-soft: #3a1b27;
-  --q1: #ff9bae;
-  --q2: #bcadff;
-  --q3: #f5c470;
-  --q4: #9fbbdc;
-  --q1-soft: #381b29;
-  --q2-soft: #25214a;
-  --q3-soft: #33280f;
-  --q4-soft: #18263a;
-  --chart: #35b8a4;
-  --glow-a: #1d6e6680;
-  --glow-b: #3a2f8666;
-  --dots: #edf0f8;
-  --veil: #03050c99;
+  --late-soft: #4a2530;
+  --q1: #ffa6b7;
+  --q2: #c9b8ff;
+  --q3: #f3c98b;
+  --q4: #a9c4e2;
+  --q1-soft: #4a2530;
+  --q2-soft: #362e55;
+  --q3-soft: #43331c;
+  --q4-soft: #27364a;
+  --chart: #c48fd0;
+  --veil: #0a070cb3;
   --rest: inset 0 1px 0 #ffffff08, 0 12px 32px -18px #000000b3;
   --shadow: inset 0 1px 0 #ffffff0d, 0 24px 56px -20px #000000d9;
-  --ring: 0 0 0 4px #5ee0c82e;
+  --ring: 0 0 0 4px #e3b7ea2e;
   color-scheme: dark;
 }
 :root[data-text='large'] {
@@ -129,33 +150,12 @@ body,
   margin: 0;
 }
 html {
-  background: var(--paper);
+  background: var(--frame);
 }
 body {
   color: var(--ink);
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
-}
-/* The backdrop: a mint glow and a lavender one, with a dotted grid fading out of two corners. */
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-body::before {
-  background:
-    radial-gradient(560px 380px at 100% -40px, var(--glow-a), transparent 70%),
-    radial-gradient(520px 420px at calc(var(--rail) - 80px) 100%, var(--glow-b), transparent 70%);
-}
-body::after {
-  background: radial-gradient(var(--dots) 1px, transparent 1.3px) 0 0 / 14px 14px;
-  opacity: 0.18;
-  mask:
-    radial-gradient(260px 220px at 100% 0, #000 20%, transparent 75%),
-    radial-gradient(240px 200px at var(--rail) 100%, #000c 20%, transparent 75%);
 }
 /* Everything scrolls, and nothing shows a bar for it. */
 * {
@@ -199,44 +199,24 @@ p {
 h1 {
   font-size: 1.65rem;
   line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 h2 {
   font-size: 1.1rem;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 h3,
 .kicker {
-  font: 600 0.73rem/1.4 var(--mono);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  font-weight: 500;
   color: var(--soft);
 }
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--brand);
-}
-.kicker::before {
-  content: '';
-  width: 18px;
-  height: 1.5px;
-  background: currentColor;
-  flex: none;
-}
-/* A highlighter stroke under the words that matter. */
 mark {
   color: inherit;
-  background: linear-gradient(180deg, transparent 56%, var(--marker) 56%, var(--marker) 93%, transparent 93%)
-    no-repeat;
-  background-size: 100% 100%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  padding: 0 2px;
-  margin: 0 -2px;
+  background: none;
 }
 .titles {
   flex: 1;
@@ -268,13 +248,11 @@ mark {
   height: 100dvh;
 }
 .rail {
-  background: var(--card);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 5px;
   padding: 14px 0 12px;
-  border-right: 1px solid var(--line);
   overflow-y: auto;
 }
 .rail img,
@@ -356,10 +334,19 @@ mark {
 }
 .page {
   min-width: 0;
-  height: 100%;
+  height: calc(100% - 20px);
+  margin: 10px 10px 10px 0;
+  border-radius: 28px;
+  background: var(--paper);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+/* A page beside a list is part of the page around it. */
+.page .page {
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
 }
 .head {
   display: flex;
@@ -367,6 +354,15 @@ mark {
   gap: 8px;
   padding: 18px 20px 12px;
   flex: none;
+}
+/* The top of a page: a lilac panel with a pale circle at each end. */
+header.head {
+  margin: 14px 14px 12px;
+  padding: 20px 22px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 70px -30px, var(--hero-a) 129px, transparent 130px),
+    radial-gradient(circle at calc(100% - 20px) 130px, var(--hero-b) 149px, transparent 150px), var(--hero);
 }
 
 .scroll {
@@ -811,33 +807,33 @@ label:has(> :is(input[type='checkbox'], .switch)) {
   align-content: center;
   gap: 5px;
   padding: 0 12px;
-  background: radial-gradient(60px 40px at 100% 0, #9ff0dd, transparent), #f4f5fa;
+  background: radial-gradient(60px 40px at 100% 0, #ebd1ed 60%, transparent 62%), #fbf2e9;
 }
 .preview span.dark {
-  background: radial-gradient(60px 40px at 100% 0, #1d6e66, transparent), #0c1020;
+  background: radial-gradient(60px 40px at 100% 0, #3d2d44 60%, transparent 62%), #211c25;
 }
 .preview i {
   height: 4px;
   border-radius: 9px;
-  background: #151a2d;
+  background: #282729;
 }
 .preview i:nth-child(2) {
   width: 65%;
   height: 6px;
-  background: #a8f0de;
+  background: #d9a9e0;
 }
 .preview i:nth-child(3) {
   width: 40%;
-  background: #8e95a9;
+  background: #a89dab;
 }
 .preview .dark i {
-  background: #edf0f8;
+  background: #f8eff4;
 }
 .preview .dark i:nth-child(2) {
-  background: #1f5a52;
+  background: #8a5f96;
 }
 .preview .dark i:nth-child(3) {
-  background: #6f7790;
+  background: #8d7f93;
 }
 .icon-pick {
   display: grid;
@@ -2521,6 +2517,30 @@ button.wait:hover {
 .fab {
   display: none;
 }
+/* On a wide screen the microphone is a button with its name on it, in the corner. */
+.fab.speak {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: fixed;
+  right: 34px;
+  bottom: 34px;
+  height: 56px;
+  padding: 0 24px 0 20px;
+  border-radius: 99px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  z-index: 30;
+}
+.fab.speak:hover {
+  background: color-mix(in srgb, var(--brand) 88%, var(--ink));
+}
+/* Above the buttons at the foot of an open task. */
+.shell:has(.tasks.open) > .fab.speak {
+  bottom: 88px;
+}
 @media (max-width: 1080px) {
   .tasks.open {
     grid-template-columns: 220px minmax(0, 1fr);
@@ -2552,23 +2572,6 @@ button.wait:hover {
     /* Over the page, under panels and windows, which bring their own colour. */
     z-index: 20;
   }
-  /* The glow and the dots start softly below the strip, not at a hard line. */
-  body::before,
-  body::after {
-    --fade: linear-gradient(
-      transparent calc(env(safe-area-inset-top) + 12px),
-      #000 calc(env(safe-area-inset-top) + 90px)
-    );
-  }
-  body::before {
-    mask: var(--fade);
-  }
-  body::after {
-    mask:
-      var(--fade), radial-gradient(260px 220px at 100% 0, #000 20%, transparent 75%),
-      radial-gradient(240px 200px at var(--rail) 100%, #000c 20%, transparent 75%);
-    mask-composite: intersect, add, add;
-  }
   .shell {
     display: flex;
     flex-direction: column;
@@ -2576,9 +2579,14 @@ button.wait:hover {
   .rail {
     display: none;
   }
+  html {
+    background: var(--paper);
+  }
   .shell > .page {
     flex: 1;
     min-height: 0;
+    margin: 0;
+    border-radius: 0;
     padding-top: var(--top);
   }
   .bar {
@@ -2640,11 +2648,16 @@ button.wait:hover {
   .head {
     padding: 12px 12px 10px;
   }
+  header.head {
+    margin: 4px 10px 10px;
+    padding: 14px 12px;
+    border-radius: 22px;
+  }
   .paste-btn span {
     display: none;
   }
   .head .me {
-    max-width: 50vw;
+    max-width: 40vw;
     padding-right: 6px;
   }
   .sheet {
@@ -2676,16 +2689,22 @@ button.wait:hover {
     bottom: calc(78px + var(--foot));
     width: 56px;
     height: 56px;
-    border-radius: 17px;
+    border-radius: 50%;
     background: var(--ink);
     color: var(--on-ink);
     box-shadow: var(--shadow);
     z-index: 30;
   }
-  .fab.speak {
+  .fab.speak,
+  .shell:has(.tasks.open) > .fab.speak {
+    display: grid;
+    right: 18px;
+    padding: 0;
+    border-radius: 50%;
     bottom: calc(146px + var(--foot));
-    background: var(--brand);
-    color: var(--brand-ink);
+  }
+  .fab.speak span {
+    display: none;
   }
   .veil {
     align-items: end;
@@ -3559,8 +3578,8 @@ details > summary {
 /* In full screen nothing is behind it, so it brings its own paper and glows. */
 .focus .clock:fullscreen {
   background:
-    radial-gradient(70vw 60vh at 100% 0, var(--glow-a), transparent 70%),
-    radial-gradient(70vw 60vh at 0 100%, var(--glow-b), transparent 70%), var(--paper);
+    radial-gradient(70vw 60vh at 100% 0, var(--hero), transparent 70%),
+    radial-gradient(70vw 60vh at 0 100%, var(--hero-a), transparent 70%), var(--paper);
 }
 .dial {
   position: relative;
@@ -3600,6 +3619,9 @@ details > summary {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);
   height: 100%;
+}
+.settings header.head {
+  margin: 0 0 10px;
 }
 .settings nav {
   padding: 16px 10px;
@@ -3842,7 +3864,8 @@ kbd {
   gap: 8px;
   margin: 18px 0 8px;
   font:
-    650 1rem/1.4 Geist,
+    600 1rem/1.4 Poppins,
+    Geist,
     system-ui,
     sans-serif;
   letter-spacing: normal;

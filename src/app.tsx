@@ -289,6 +289,7 @@ function Shell() {
       {ADDS_TASKS.test(path) && (
         <button className="fab speak" aria-label="Speak" onClick={() => setSpeak(true)}>
           <Mic size={24} />
+          <span>Speak</span>
         </button>
       )}
       {ADDS_TASKS.test(path) && (
