@@ -73,6 +73,32 @@ export function reminderAt(t: Timed, trigger: string, zone: string): number | nu
     );
   return Date.parse(t.start_at) + m * 60_000;
 }
+/** Every deadline with a time rings a day and five hours before, whatever was chosen. */
+const ALWAYS = [-1440, -300];
+/** One without a time rings at nine the morning before: five hours before nothing cannot be worked out. */
+const ALWAYS_ALL_DAY = [540 - 1440];
+type Ringing = Timed & Pick<Task, 'due_at' | 'kind' | 'reminders'>;
+/** What the automatic reminders count back from: the start, or the end of what takes several days. */
+function deadlineOf(t: Ringing, zone: string): string {
+  const [from, to] = [t.start_at!, t.due_at ?? t.start_at!];
+  const day = (iso: string) => (t.all_day || t.floating ? iso.slice(0, 10) : dayIn(Date.parse(iso), zone));
+  return day(from) === day(to) ? from : to;
+}
+/** Every moment a task rings, each once, and the date it is about. Chosen reminders come with the automatic ones. */
+export function ringsOf(t: Ringing, zone: string): { at: number; about: string }[] {
+  if (!t.start_at) return [];
+  const out = new Map<number, string>();
+  const add = (row: Timed, trigger: string) => {
+    const at = reminderAt(row, trigger, zone);
+    if (at !== null && !out.has(at)) out.set(at, row.start_at!);
+  };
+  for (const r of t.reminders) add(t, r);
+  if (t.kind !== 'note') {
+    const deadline = { ...t, start_at: deadlineOf(t, zone) };
+    for (const m of t.all_day ? ALWAYS_ALL_DAY : ALWAYS) add(deadline, reminderText(m));
+  }
+  return [...out].map(([at, about]) => ({ at, about })).sort((a, b) => a.at - b.at);
+}
 /** The extra reminder that rings `minutes` from now, written the way task reminders are stored. */
 export function snooze(
   t: Timed & Pick<Task, 'reminders'>,
@@ -126,10 +152,9 @@ export function due(w: Watched, from: number, to: number): Notice[] {
   const about = [addDays(today, -1), today, addDays(today, 1)];
   for (const t of w.tasks) {
     if (t.status !== 0) continue;
-    for (const r of new Set(t.reminders)) {
-      const at = reminderAt(t, r, w.zone);
+    for (const { at, about } of ringsOf(t, w.zone)) {
       if (!hit(at)) continue;
-      const day = t.all_day || t.floating ? t.start_at!.slice(0, 10) : dayIn(Date.parse(t.start_at!), w.zone);
+      const day = t.all_day || t.floating ? about.slice(0, 10) : dayIn(Date.parse(about), w.zone);
       const n = daysBetween(dayIn(at, w.zone), day);
       const word =
         n === 0
@@ -143,7 +168,7 @@ export function due(w: Watched, from: number, to: number): Notice[] {
                 : `${-n} days ago`;
       const clock = t.all_day
         ? ''
-        : ` at ${t.floating ? t.start_at!.slice(11, 16) : clockIn(Date.parse(t.start_at!), w.zone)}`;
+        : ` at ${t.floating ? about.slice(11, 16) : clockIn(Date.parse(about), w.zone)}`;
       out.push({
         at,
         title: t.title || 'Untitled',

@@ -4,7 +4,7 @@ import { useData } from '@/data';
 import { dateText, dayKey, time, toLocal } from '@/lib/dates';
 import { type Conflict, db } from '@/lib/db';
 import { settle } from '@/lib/sync';
-import type { Task } from '@/lib/types';
+import { isGoing, type Task } from '@/lib/types';
 import { Modal } from '@/ui';
 
 const PRIORITY: Record<number, string> = { 0: 'None', 1: 'Low', 3: 'Medium', 5: 'High' };
@@ -24,7 +24,7 @@ export function sidesOf(fields: string[], saved: Task, mine: Task, names: Names)
   const KINDS: [name: string, of: string[], say: (t: Task) => string][] = [
     ['Deleted', ['deleted_at'], (t) => (t.deleted_at ? 'Deleted' : 'Kept')],
     ['Title', ['title'], (t) => t.title || 'Untitled'],
-    ['Status', ['status'], (t) => STATUS[t.status] ?? 'Open'],
+    ['Status', ['status', 'started_at'], (t) => (isGoing(t) ? 'In progress' : (STATUS[t.status] ?? 'Open'))],
     ['Date', ['start_at', 'due_at', 'all_day', 'time_zone', 'floating'], date],
     ['Priority', ['priority'], (t) => PRIORITY[t.priority] ?? 'None'],
     ['List', ['list_id', 'section_id'], (t) => names.list(t.list_id)],

@@ -27,7 +27,7 @@ import { overlap, percent, type Hours, type Load } from './planner';
 import { describeRule, habitDue, isSnooze, ruleParts, ruleText } from './recurrence';
 import { daysNow, freeOn } from './schedule';
 import { tally } from './stats';
-import type { Task } from './types';
+import { isGoing, type Task } from './types';
 import { fold } from './views';
 import { askedOf, isWaiting, people, personOf, stepsText } from './waiting';
 import { clockText, lengthOf, SNAP, spanOf } from './when';
@@ -97,6 +97,7 @@ export function describe(t: Task, data: Data, nameFor: (id: string) => string) {
     first_due: !t.status && moves.length ? moves[0]!.from : undefined,
     repeats: t.repeat_rule ? describeRule(t.repeat_rule) : undefined,
     minutes: (span?.clock && lengthOf(span)) || t.estimate_minutes || undefined,
+    in_progress: isGoing(t) || undefined,
     progress: t.progress && !t.status ? `${t.progress}%` : undefined,
     tags: t.tag_ids.length
       ? t.tag_ids.flatMap((id) => data.look.tags.get(id)?.name ?? []).map(displayName)

@@ -4,6 +4,7 @@ import {
   AlignLeft,
   Ban,
   CalendarDays,
+  CirclePlay,
   CalendarX2,
   Check,
   ChevronRight,
@@ -53,11 +54,12 @@ import {
   moveToList,
   putOffNote,
   reopen,
+  setGoing,
   setMany,
   setTag,
   skip,
 } from '@/lib/tasks';
-import type { List, Priority, Tag, Task } from '@/lib/types';
+import { isGoing, type List, type Priority, type Tag, type Task } from '@/lib/types';
 import { fold, PRIORITIES } from '@/lib/views';
 import { allClosed, isWaiting, personOf, samePerson, type Steps, stepsText } from '@/lib/waiting';
 import { beside, Menu, type MenuItem, MenuItems, type Point, Popover, toast } from '@/ui';
@@ -178,6 +180,12 @@ const PartsBit = ({ task: t }: { task: Task }) => (
     {t.items.filter((i) => i.done).length}/{t.items.length}
   </span>
 );
+const GoingBit = () => (
+  <span className="row going" style={{ gap: 4 }}>
+    <CirclePlay size={13} />
+    In progress
+  </span>
+);
 const WhenBit = ({ task: t }: { task: Task }) => {
   const { today, now } = useData();
   return (
@@ -205,6 +213,7 @@ export function StepMeta({ task: t, parent }: { task: Task; parent: Task }) {
   if (!t.start_at && !isWaiting(t) && !t.priority && !t.items.length && !steps && !tags.length) return null;
   return (
     <span className="step-meta">
+      {isGoing(t) && <GoingBit />}
       {t.start_at && <WhenBit task={t} />}
       <WaitingBit task={t} act short />
       {t.priority > 0 && <PriorityBit level={t.priority} />}
@@ -225,6 +234,7 @@ export function Meta({ task: t, hideList, act }: { task: Task; hideList?: boolea
   if (t.priority) bits.push(<PriorityBit key="i" level={t.priority} />);
   if (t.parent_id) bits.push(<ParentBit key="u" id={t.parent_id} />);
   if (isWaiting(t)) bits.push(<WaitingBit key="f" task={t} act={act} />);
+  if (isGoing(t)) bits.push(<GoingBit key="g" />);
   if (t.start_at) bits.push(<WhenBit key="w" task={t} />);
   if (putOffs.get(t.id)?.now.length && t.status === 0) bits.push(<PutOffBit key="o" task={t} />);
   if (t.items.length) bits.push(<PartsBit key="c" task={t} />);
@@ -461,7 +471,14 @@ export function TaskMenu({
   const pinned = tasks.every((t) => t.pinned);
   /** Who has all of them, when it is one person. */
   const who = tasks.every((t) => samePerson(personOf(t), personOf(first))) ? personOf(first) : '';
+  const going = tasks.every(isGoing);
   const before: MenuItem[] = [
+    !later &&
+      tasks.every((t) => t.status === 0 && t.kind !== 'note') && {
+        label: going ? 'Back to to do' : 'In progress',
+        icon: <CirclePlay size={17} />,
+        onPick: () => void setGoing(tasks, !going),
+      },
     {
       label: pinned ? 'Unpin' : 'Pin to top',
       icon: <Pin size={17} />,

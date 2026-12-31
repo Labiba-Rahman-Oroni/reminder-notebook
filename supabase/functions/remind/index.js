@@ -50,6 +50,10 @@ function reminderMinutes(trigger) {
   const total = n(2) * 10080 + n(3) * 1440 + n(4) * 60 + n(5) + n(6) / 60;
   return m[1] ? -total || 0 : total;
 }
+function reminderText(minutes) {
+  const a = Math.abs(minutes);
+  return `${minutes < 0 ? "-" : ""}P${Math.floor(a / 1440)}DT${Math.floor(a % 1440 / 60)}H${a % 60}M0S`;
+}
 
 // src/lib/views.ts
 var fold = (s) => s.toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/\p{M}/gu, "");
@@ -158,6 +162,27 @@ function reminderAt(t, trigger, zone) {
     return instant(day, Number(t.start_at.slice(11, 13)) * 60 + Number(t.start_at.slice(14, 16)), zone) + m * 6e4;
   return Date.parse(t.start_at) + m * 6e4;
 }
+var ALWAYS = [-1440, -300];
+var ALWAYS_ALL_DAY = [540 - 1440];
+function deadlineOf(t, zone) {
+  const [from, to] = [t.start_at, t.due_at ?? t.start_at];
+  const day = (iso) => t.all_day || t.floating ? iso.slice(0, 10) : dayIn(Date.parse(iso), zone);
+  return day(from) === day(to) ? from : to;
+}
+function ringsOf(t, zone) {
+  if (!t.start_at) return [];
+  const out = /* @__PURE__ */ new Map();
+  const add = (row, trigger) => {
+    const at = reminderAt(row, trigger, zone);
+    if (at !== null && !out.has(at)) out.set(at, row.start_at);
+  };
+  for (const r of t.reminders) add(t, r);
+  if (t.kind !== "note") {
+    const deadline = { ...t, start_at: deadlineOf(t, zone) };
+    for (const m of t.all_day ? ALWAYS_ALL_DAY : ALWAYS) add(deadline, reminderText(m));
+  }
+  return [...out].map(([at, about]) => ({ at, about })).sort((a, b) => a.at - b.at);
+}
 var toMinutes = (clock) => {
   const [h, m] = clock.split(":").map(Number);
   return (h ?? 0) * 60 + (m ?? 0);
@@ -169,13 +194,12 @@ function due(w, from, to) {
   const about = [addDays(today, -1), today, addDays(today, 1)];
   for (const t of w.tasks) {
     if (t.status !== 0) continue;
-    for (const r of new Set(t.reminders)) {
-      const at = reminderAt(t, r, w.zone);
+    for (const { at, about: about2 } of ringsOf(t, w.zone)) {
       if (!hit(at)) continue;
-      const day = t.all_day || t.floating ? t.start_at.slice(0, 10) : dayIn(Date.parse(t.start_at), w.zone);
+      const day = t.all_day || t.floating ? about2.slice(0, 10) : dayIn(Date.parse(about2), w.zone);
       const n = daysBetween(dayIn(at, w.zone), day);
       const word = n === 0 ? "Today" : n === 1 ? "Tomorrow" : n === -1 ? "Yesterday" : n > 0 ? `In ${n} days` : `${-n} days ago`;
-      const clock = t.all_day ? "" : ` at ${t.floating ? t.start_at.slice(11, 16) : clockIn(Date.parse(t.start_at), w.zone)}`;
+      const clock = t.all_day ? "" : ` at ${t.floating ? about2.slice(11, 16) : clockIn(Date.parse(about2), w.zone)}`;
       out.push({
         at,
         title: t.title || "Untitled",

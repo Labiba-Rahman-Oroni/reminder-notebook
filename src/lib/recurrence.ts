@@ -171,6 +171,7 @@ export function advance(t: Task, now = new Date()): Partial<Task> | null {
   return {
     ...moveToDay(t, day),
     progress: 0,
+    ...(t.started_at && { started_at: null }),
     items: t.items.map((i) => ({ ...i, done: false })),
     reminders: t.reminders.filter((r) => !isSnooze(r)),
     ...((count !== null || p.TT_EXCEPT) && {

@@ -100,13 +100,26 @@ export async function closing(tasks: Task[], status: 2 | -1 = 2, now = new Date(
 }
 export const close = async (tasks: Task[], status: 2 | -1 = 2, now = new Date()) =>
   commit(status === 2 ? 'Completed' : "Marked as won't do", await closing(tasks, status, now));
-export const reopen = (t: Task) =>
-  commit('Reopened', [T(t.id, { status: 0, completed_at: null, progress: 0 }), event(t.id, 'reopened')]);
+const opened = (t: Task) => ({
+  ...{ status: 0 as const, completed_at: null, progress: 0 },
+  ...(t.started_at && { started_at: null }),
+});
+export const reopen = (t: Task) => commit('Reopened', [T(t.id, opened(t)), event(t.id, 'reopened')]);
+/** Marks tasks as in progress, or as still to do. A finished one is open again then. */
+export const setGoing = (tasks: Task[], on: boolean, now = new Date()) =>
+  commit(
+    on ? 'In progress' : 'To do',
+    tasks.flatMap((t) => [
+      T(t.id, { ...(t.status !== 0 && opened(t)), started_at: on ? now.toISOString() : null }),
+      ...(t.status !== 0 ? [event(t.id, 'reopened')] : []),
+    ]),
+  );
 
 /** A later day of a repeating task begins with nothing done yet. */
 const afresh = (t: Task): Task => ({
   ...t,
   progress: 0,
+  ...(t.started_at && { started_at: null }),
   items: t.items.map((i) => ({ ...i, done: false })),
   reminders: t.reminders.filter((r) => !isSnooze(r)),
 });

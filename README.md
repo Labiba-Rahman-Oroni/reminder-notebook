@@ -15,14 +15,14 @@ These features come from SmartDay:
 - Reminders as notifications
 - Calendar, habits, focus timer and progress pages
 
-## What I am adding
+## What I added
 
 - [x] New name in the app: Reminder Notebook
 - [x] Protection against old offline changes replacing newer ones
-- [ ] An "In progress" status, next to open and done
-- [ ] Automatic reminders one day and five hours before every deadline
-- [ ] Bangla dates, such as "২৮ ডিসেম্বর"
-- [ ] Voice input in Bangla and English, with a check before saving
+- [x] An "In progress" status, next to open and done
+- [x] Automatic reminders one day and five hours before every deadline
+- [x] Bangla dates, such as "২৮ ডিসেম্বর"
+- [x] Voice input in Bangla and English, with an Undo button
 
 ## Built with
 

@@ -2,7 +2,7 @@ import { db, TABLES } from './db';
 import { dueDay, startDay, time, toLocal } from './dates';
 import type { Change } from './store';
 import { writeMany } from './store';
-import type { TableName } from './types';
+import { isGoing, type TableName } from './types';
 
 export type Backup = {
   app: 'smartday';
@@ -90,7 +90,7 @@ export async function makeCsv(): Promise<string> {
           .map((x) => tag.get(x))
           .filter(Boolean)
           .join(', '),
-        { 0: 'open', 2: 'done', [-1]: "won't do" }[t.status],
+        isGoing(t) ? 'in progress' : { 0: 'open', 2: 'done', [-1]: "won't do" }[t.status],
         { 0: 'none', 1: 'low', 3: 'medium', 5: 'high' }[t.priority],
         at(t.start_at, startDay(t)),
         at(t.due_at, dueDay(t)),

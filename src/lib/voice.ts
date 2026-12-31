@@ -3,9 +3,9 @@ import type { Data } from '@/data';
 import { allDayIso, fromDay, fromLocal, startDay } from './dates';
 import { build, db, stableId } from './db';
 import { reminderMinutes, reminderText } from './recurrence';
-import { reminderAt } from './reminders';
+import { ringsOf } from './reminders';
 import { type Change, commit } from './store';
-import { changing, close } from './tasks';
+import { changing, close, setGoing } from './tasks';
 import type { List, Task } from './types';
 import type { Item, Understood } from './understand';
 
@@ -45,10 +45,9 @@ export function datesFor(i: Pick<Item, 'day' | 'minutes'>): Pick<Task, 'start_at
 }
 /** When a task will still ring, the soonest first. */
 export const ringing = (t: Task, now: number, zone = Intl.DateTimeFormat().resolvedOptions().timeZone) =>
-  t.reminders
-    .flatMap((r) => reminderAt(t, r, zone) ?? [])
-    .filter((at) => at > now)
-    .sort((a, b) => a - b);
+  ringsOf(t, zone)
+    .map((r) => r.at)
+    .filter((at) => at > now);
 
 const quoted = (said: string) => `> ${said.replace(/\n+/g, ' ')}`;
 const link = (t: Pick<Task, 'id' | 'title'>) =>
@@ -178,6 +177,8 @@ export async function giveTime(t: Task, i: Item): Promise<Task> {
   return { ...now, ...patch };
 }
 export const finishSpoken = (t: Task) => close([t]);
+/** "I am working on it", or "I have not started yet". */
+export const startSpoken = (t: Task, on: boolean) => setGoing([t], on);
 /** Keeps words that are no event as a plain note, when the owner wants that. */
 export const asNote = (said: string, ground: Ground) =>
   saveSpoken(

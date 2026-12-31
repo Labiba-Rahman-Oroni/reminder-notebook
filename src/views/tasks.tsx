@@ -537,8 +537,8 @@ export function TasksPage() {
             <Closed scope={scope} onOpen={open} openId={openId} />
           ) : (
             <>
-              {/* A task added here would wait for nobody yet, so it would not show. */}
-              {scope !== 'waiting' && (
+              {/* A task added here would wait for nobody and not be started yet, so it would not show. */}
+              {scope !== 'waiting' && scope !== 'going' && (
                 <div className="adder">
                   <QuickAdd key={scope} preset={preset} onAdded={(t) => open(t.id, true)} onOpen={open} />
                 </div>
@@ -566,12 +566,16 @@ export function TasksPage() {
                           ? 'Your day is clear'
                           : scope === 'waiting'
                             ? 'You wait for nobody'
-                            : 'Nothing here yet'
+                            : scope === 'going'
+                              ? 'Nothing in progress'
+                              : 'Nothing here yet'
                       }
                     >
                       {scope === 'waiting'
                         ? 'Open a task and choose "Waiting for" when someone else does it.'
-                        : 'Type above to add something. Try "Call Anna tomorrow 15:00 !high".'}
+                        : scope === 'going'
+                          ? 'Open a task and choose "In progress" when you start on it.'
+                          : 'Type above to add something. Try "Call Anna tomorrow 15:00 !high".'}
                     </Empty>
                   )}
                   {done.length > 0 && (

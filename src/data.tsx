@@ -17,6 +17,7 @@ export const SMART = {
   week: 'Next 7 days',
   all: 'Everything',
   inbox: 'Inbox',
+  going: 'In progress',
   waiting: 'Waiting',
   completed: 'Done',
   wontdo: "Won't do",
@@ -96,6 +97,7 @@ export const DEFAULT_PREFS: Prefs = {
     all: 'hide',
     // Claude gives new tasks a list, so it holds only what found none.
     inbox: 'auto',
+    going: 'show',
     waiting: 'auto',
     completed: 'show',
     wontdo: 'auto',

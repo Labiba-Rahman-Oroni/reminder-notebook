@@ -6377,3 +6377,14 @@ hr {
   justify-content: center;
   gap: 8px;
 }
+/* A task that is being worked on. */
+
+.going {
+  color: var(--brand);
+  font-weight: 600;
+}
+.fly .always {
+  margin: 0;
+  padding: 6px 12px 0;
+  max-width: 260px;
+}

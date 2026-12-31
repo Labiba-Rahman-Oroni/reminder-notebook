@@ -34,6 +34,8 @@ export type Understood = {
   about: string | null;
   /** What was finished, in words to look it up by. */
   done: string | null;
+  /** What is being worked on (on) or was not started yet, in words to look it up by. */
+  going?: { words: string; on: boolean };
 };
 
 const nfc = (s: string) => s.normalize('NFC');
@@ -421,6 +423,12 @@ const IMPORTANT =
   'very important|really important|most important|important|(?:থেকে )?(?:প্রশ্ন|questions?) আসবে|গুরুত্বপূর্ণ|দরকারি|জরুরি|joruri|will (?:come|be) (?:on|in) (?:the |our |my )?(?:exam|test|quiz)|(?:পরীক্ষায়|exam ?এ|exam ?e|test ?এ) (?:আসবে|আসতে পারে)';
 const isImportant = has(`${IMPORTANT}|focus on|concentrate on`);
 const isGoing = has('in progress|(?:is|am|are) (?:working|studying)|started|চলছে|শুরু করেছি|korchi|cholche');
+/** "I have not started it yet": back to to do. */
+const isIdle = has(
+  "(?:not|haven't|hasn't|didn't) (?:yet )?start(?:ed)?(?: yet)?|শুরু (?:করিনি|করি নাই|করি নি|হয়নি|হয় নাই)|shuru korini",
+);
+const GOING_WORDS =
+  "i'm|i am|i've|i have|is|are|am|now|currently|still|yet|just|in progress|working on|working|studying|started|start|not|haven't|hasn't|didn't|preparation|preparing|the|for|প্রস্তুতি|এখনো|এখন|এখনও|কাজটা|কাজ|চলছে|শুরু|করেছি|করিনি|করি|নাই|নি|হয়নি|হয়|আমি|আমার|korchi|cholche|shuru|korini";
 const isNoted =
   /^\s*(?:please\s+)?(?:(?:take a |make a )?note(?: that| down)?|নোট(?:\s+(?:করো|কর|রাখো|নাও))?)\s*[:,]?\s+/iu;
 const isDone = has(
@@ -638,6 +646,11 @@ export function understand(text: string, now = new Date()): Understood {
           false,
         ),
       );
+      continue;
+    }
+    if ((isIdle(t) || (isGoing(t) && !isNot(t))) && !cutDay(t, today) && !isTodo(t)) {
+      const words = trimmed(nameOf(t.replace(rx(GOING_WORDS, 'giu'), ' '), false));
+      if (words) out.going = { words, on: !isIdle(t) };
       continue;
     }
     if (isPast(t) || (isGoing(t) && !cutDay(t, today))) continue;

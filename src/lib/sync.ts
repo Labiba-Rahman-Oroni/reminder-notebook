@@ -58,6 +58,7 @@ const ZERO = '00000000-0000-0000-0000-000000000000';
 const INSTANTS = [
   'start_at',
   'due_at',
+  'started_at',
   'completed_at',
   'created_at',
   'end_at',

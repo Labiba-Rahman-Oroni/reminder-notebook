@@ -6,7 +6,16 @@ import { undo } from '@/lib/store';
 import { type Lang, listen, type Listening, type Trouble } from '@/lib/speech';
 import type { Task } from '@/lib/types';
 import { answered, type Item, missing, type Question, understand, type Understood } from '@/lib/understand';
-import { asNote, finishSpoken, giveTime, ringing, type Saved, saveSpoken, tasksNamed } from '@/lib/voice';
+import {
+  asNote,
+  finishSpoken,
+  giveTime,
+  ringing,
+  type Saved,
+  saveSpoken,
+  startSpoken,
+  tasksNamed,
+} from '@/lib/voice';
 import { Modal, Seg } from '@/ui';
 
 const SAYS = {
@@ -31,6 +40,9 @@ const SAYS = {
     note: 'Save it as a note',
     which: 'Which one is finished?',
     done: 'Marked as done',
+    whichOne: 'Which one do you mean?',
+    going: 'In progress',
+    todo: 'Back to to do',
     notFound: 'I found no open task called',
     addTime: 'Do you know the time? Say it, and I will also remind you 5 hours before.',
     huh: 'Sorry, I did not understand that.',
@@ -60,6 +72,9 @@ const SAYS = {
     note: 'নোট হিসেবে সেভ করো',
     which: 'কোনটা শেষ হয়েছে?',
     done: 'শেষ হিসেবে রাখা হয়েছে',
+    whichOne: 'কোনটার কথা বলছ?',
+    going: 'চলছে',
+    todo: 'এখনো শুরু হয়নি',
     notFound: 'এই নামে কোনো কাজ পাইনি:',
     addTime: 'সময়টা জানো? বললে ৫ ঘণ্টা আগেও মনে করিয়ে দেব।',
     huh: 'দুঃখিত, বুঝতে পারিনি।',
@@ -134,11 +149,12 @@ function questionFor(q: Question, i: Item, lang: Lang): string {
   return all[q][lang];
 }
 
+type Mark = 'done' | 'going' | 'todo';
 type Step =
   | { at: 'start' }
   | { at: 'ask'; u: Understood; n: number; q: Question; again?: boolean }
   | { at: 'saved'; u: Understood; saved: Saved; timeFor: number | null; timed?: boolean }
-  | { at: 'which'; tasks: Task[] }
+  | { at: 'which'; tasks: Task[]; as: Mark }
   | { at: 'told'; text: string; said?: string; undo?: boolean };
 const KEY = 'voice-lang';
 
@@ -199,18 +215,24 @@ export function VoiceWindow({ onClose, onOpen }: { onClose: () => void; onOpen: 
       );
       return show({ at: 'saved', u, saved, timeFor: open < 0 ? null : open }, spoken);
     }
-    if (u.done) {
-      const found = tasksNamed(u.done, latest.current.tasks);
-      if (found.length === 1) return finish(found[0]!);
+    const mark: [string, Mark] | null = u.done
+      ? [u.done, 'done']
+      : u.going
+        ? [u.going.words, u.going.on ? 'going' : 'todo']
+        : null;
+    if (mark) {
+      const [named, as] = mark;
+      const found = tasksNamed(named, latest.current.tasks);
+      if (found.length === 1) return finish(found[0]!, as);
       return setStep(
-        found.length ? { at: 'which', tasks: found } : { at: 'told', text: `${say.notFound} "${u.done}"` },
+        found.length ? { at: 'which', tasks: found, as } : { at: 'told', text: `${say.notFound} "${named}"` },
       );
     }
     setStep({ at: 'told', text: say.unknown, said: u.said });
   };
-  const finish = async (t: Task) => {
-    await finishSpoken(t);
-    setStep({ at: 'told', text: `${say.done}: ${t.title}`, undo: true });
+  const finish = async (t: Task, as: Mark) => {
+    await (as === 'done' ? finishSpoken(t) : startSpoken(t, as === 'going'));
+    setStep({ at: 'told', text: `${say[as]}: ${t.title}`, undo: true });
   };
   async function take(text: string, step: Step, spoken: boolean) {
     if (!text.trim() || busy.current) return;
@@ -300,9 +322,9 @@ export function VoiceWindow({ onClose, onOpen }: { onClose: () => void; onOpen: 
         )}
         {step.at === 'which' && (
           <>
-            <p className="asks">{say.which}</p>
+            <p className="asks">{step.as === 'done' ? say.which : say.whichOne}</p>
             {step.tasks.map((t) => (
-              <button key={t.id} type="button" className="kept" onClick={() => void finish(t)}>
+              <button key={t.id} type="button" className="kept" onClick={() => void finish(t, step.as)}>
                 {t.title}
               </button>
             ))}

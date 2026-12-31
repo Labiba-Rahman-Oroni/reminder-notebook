@@ -80,7 +80,10 @@ export type Task = Base & {
   sort_order: number;
   /** Who does it instead of the owner, whose own part is to check on its date. Only there once someone was named. */
   waiting_for?: string | null;
+  /** When work on it began: an open task with this is in progress. Only there once one was started. */
+  started_at?: string | null;
 };
+export const isGoing = (t: Pick<Task, 'status' | 'started_at'>) => t.status === 0 && !!t.started_at;
 export type Comment = Base & { task_id: string; body: string };
 export type TaskEvent = Base & { task_id: string; action: string; detail: Record<string, unknown> };
 export type Attachment = Base & {

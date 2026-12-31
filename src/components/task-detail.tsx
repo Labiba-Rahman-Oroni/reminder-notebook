@@ -37,11 +37,11 @@ import { addNew, readNew, subtaskOf } from '@/lib/new-task';
 import { type Move, putOffLevel, putOffText } from '@/lib/postpone';
 import { commit, create, remove, update, write } from '@/lib/store';
 import { supabase } from '@/lib/sync';
-import { comesOn, moveToList, onDay, setMany, withItems } from '@/lib/tasks';
-import type { Task } from '@/lib/types';
+import { comesOn, moveToList, onDay, reopen, setGoing, setMany, withItems } from '@/lib/tasks';
+import { isGoing, type Task } from '@/lib/types';
 import { PRIORITIES } from '@/lib/views';
 import { isWaiting, personOf } from '@/lib/waiting';
-import { at, Menu, type Point, StillLoading, toast, useLoading } from '@/ui';
+import { at, Menu, type Point, Seg, StillLoading, toast, useLoading } from '@/ui';
 import { Checklist } from './checklist';
 import { DatePicker } from './date-picker';
 import { finish } from './finish';
@@ -280,6 +280,22 @@ function Editor({ task: t, day, draft, card, onClose, onCancel, onOpen }: Place 
               Restore
             </button>
           </div>
+        )}
+        {!draft && !later && t.kind !== 'note' && !t.deleted_at && t.status !== -1 && (
+          <Seg
+            label="Status"
+            value={t.status === 2 ? 'done' : isGoing(t) ? 'going' : 'todo'}
+            options={[
+              ['todo', 'To do'],
+              ['going', 'In progress'],
+              ['done', 'Done'],
+            ]}
+            onChange={(to) => {
+              if (to === 'done') void finish([then], data);
+              else if (to === 'todo' && t.status === 2) void reopen(t);
+              else void setGoing([t], to === 'going');
+            }}
+          />
         )}
         {alive && isWaiting(t) && (
           <WaitingBanner task={then} onMoved={follow} onDone={later ? onClose : undefined} />

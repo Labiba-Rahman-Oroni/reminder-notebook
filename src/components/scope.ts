@@ -1,6 +1,6 @@
 import type { Data } from '@/data';
 import { addDays, lastDay, startDay } from '@/lib/dates';
-import type { Task } from '@/lib/types';
+import { isGoing, type Task } from '@/lib/types';
 import { isWaiting } from '@/lib/waiting';
 
 /** Whether an open task belongs in the list named by the address, e.g. today, list-<id>, tag-<id>. */
@@ -13,6 +13,7 @@ export function inScope(t: Task, scope: string, d: Pick<Data, 'today' | 'look' |
   if (scope === 'inbox') return !t.list_id || !d.look.lists.has(t.list_id);
   if (d.look.lists.get(t.list_id ?? '')?.hidden_from_smart) return false;
   if (scope === 'all') return true;
+  if (scope === 'going') return isGoing(t);
   if (scope === 'waiting') return isWaiting(t);
   const a = startDay(t);
   const b = lastDay(t);

@@ -92,6 +92,11 @@ export function ReminderMenu({
             {describeReminder(r, allDay)}
           </Pick>
         ))}
+        <p className="muted small always">
+          {allDay
+            ? 'Always on: the day before at 09:00. Add a time to also get one 5 hours before.'
+            : 'Always on: 1 day and 5 hours before.'}
+        </p>
         <hr />
         <div className="own">
           <div className="row">
