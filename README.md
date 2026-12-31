@@ -1,15 +1,72 @@
-# 💫 About Me:
-CSE Student | Software Development Enthusiast | Full-Stack Web Development | Always Learning and Building
+# Reminder Notebook
 
+A personal app for tasks, deadlines and reminders. It keeps a MacBook and an Android phone in sync, and it also works offline.
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![LaTeX](https://img.shields.io/badge/latex-%23008080.svg?style=for-the-badge&logo=latex&logoColor=white) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![R](https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white) ![ReScript](https://img.shields.io/badge/rescript-%2314162c?style=for-the-badge&logo=rescript&logoColor=e34c4c) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Windows Terminal](https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=for-the-badge&logo=windows-terminal&logoColor=white) ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![.Net](https://img.shields.io/badge/.NET-5C2D91?style=for-the-badge&logo=.net&logoColor=white) ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) ![Laravel](https://img.shields.io/badge/laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white) ![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Nodemon](https://img.shields.io/badge/NODEMON-%23323330.svg?style=for-the-badge&logo=nodemon&logoColor=%BBDEAD) ![OpenCV](https://img.shields.io/badge/opencv-%23white.svg?style=for-the-badge&logo=opencv&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-%23EC5990.svg?style=for-the-badge&logo=reacthookform&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![WordPress](https://img.shields.io/badge/WordPress-%23117AC9.svg?style=for-the-badge&logo=WordPress&logoColor=white) ![MicrosoftSQLServer](https://img.shields.io/badge/Microsoft%20SQL%20Server-CC2927?style=for-the-badge&logo=microsoft%20sql%20server&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Adobe](https://img.shields.io/badge/adobe-%23FF0000.svg?style=for-the-badge&logo=adobe&logoColor=white) ![Adobe Creative Cloud](https://img.shields.io/badge/Adobe%20Creative%20Cloud-DA1F26.svg?style=for-the-badge&logo=Adobe%20Creative%20Cloud&logoColor=white) ![Adobe Illustrator](https://img.shields.io/badge/adobe%20illustrator-%23FF9A00.svg?style=for-the-badge&logo=adobe%20illustrator&logoColor=white) ![Adobe Photoshop](https://img.shields.io/badge/adobe%20photoshop-%2331A8FF.svg?style=for-the-badge&logo=adobe%20photoshop&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Meta](https://img.shields.io/badge/Meta-%230467DF.svg?style=for-the-badge&logo=Meta&logoColor=white) ![Jira](https://img.shields.io/badge/jira-%230A0FFF.svg?style=for-the-badge&logo=jira&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=Labiba-Rahman-Oroni&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=Labiba-Rahman-Oroni&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=Labiba-Rahman-Oroni&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+This project is built on [SmartDay](https://github.com/konporeba/smart-day), an open-source planner by Konrad Poręba. I am changing it step by step to fit how I study and work.
 
----
-[![](https://komarev.com/ghpvc/?username=Labiba-Rahman-Oroni&icon=0&color=0)](https://visitcount.itsvg.in)
+## What works now
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+These features come from SmartDay:
+
+- Add, edit, finish and delete tasks
+- Sign in with email and use the same tasks on a computer and a phone
+- Save changes offline and send them when the internet is back
+- Install the app on the home screen
+- Reminders as notifications
+- Calendar, habits, focus timer and progress pages
+
+## What I am adding
+
+- [x] New name in the app: Reminder Notebook
+- [x] Protection against old offline changes replacing newer ones
+- [ ] An "In progress" status, next to open and done
+- [ ] Automatic reminders one day and five hours before every deadline
+- [ ] Bangla dates, such as "২৮ ডিসেম্বর"
+- [ ] Voice input in Bangla and English, with a check before saving
+
+## Built with
+
+React, TypeScript, Vite, Dexie (IndexedDB), Supabase and Cloudflare Workers.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+```bash
+git clone <address of this repository>
+cd reminder-notebook
+npm install
+npm run dev
+```
+
+Open http://localhost:5199/?demo to try it with sample data and no account.
+
+Run the tests with:
+
+```bash
+npm test
+```
+
+On Node 26, use `NODE_OPTIONS=--no-experimental-webstorage npm test`.
+
+## Use your own database
+
+1. Create a free project on [Supabase](https://supabase.com).
+2. Put its address and **publishable** key in `.env`.
+3. Use the same address in `public/_headers` and in `supabase/migrations/20261225203000_reminders.sql`.
+4. Create the tables: `npx supabase link`, then `npx supabase db push --remote`.
+5. Start the reminder service: `npx supabase functions deploy remind --use-api`.
+6. Allow your email in the Supabase SQL editor: `insert into private.allowed_emails values ('you@example.com');`
+
+Never put a `secret` or `service_role` key in this project. The publishable key is safe in the browser, because each person can only read their own rows.
+
+## Put it online
+
+```bash
+npx wrangler login
+npm run deploy
+```
+
+## Licence
+
+MIT. The original work is copyright (c) 2026 Konrad Poręba, and that notice stays in [LICENSE](LICENSE). The Geist fonts have their own licence in `public/fonts/OFL.txt`.
