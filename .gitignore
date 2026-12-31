@@ -7,3 +7,4 @@ coverage
 *.log
 # Personal data exported from other apps: never commit
 /import-data
+supabase/.temp

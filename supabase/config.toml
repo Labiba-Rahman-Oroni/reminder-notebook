@@ -1,0 +1,5 @@
+project_id = "reminder-notebook"
+
+[functions.remind]
+verify_jwt = false
+entrypoint = "./functions/remind/index.js"

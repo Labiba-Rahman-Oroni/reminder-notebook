@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "smartday",
+  "name": "reminder-notebook",
   "compatibility_date": "2026-12-13",
   // Answers when a file is missing. Files that exist, and the page itself, come without it.
   "main": "./server/site.ts",

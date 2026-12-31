@@ -1,84 +1,15 @@
-<div align="center">
+# 💫 About Me:
+CSE Student | Software Development Enthusiast | Full-Stack Web Development | Always Learning and Building
 
-<img src="public/icon-192.png" width="88" alt="">
 
-# SmartDay
+# 💻 Tech Stack:
+![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![LaTeX](https://img.shields.io/badge/latex-%23008080.svg?style=for-the-badge&logo=latex&logoColor=white) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![R](https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white) ![ReScript](https://img.shields.io/badge/rescript-%2314162c?style=for-the-badge&logo=rescript&logoColor=e34c4c) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Windows Terminal](https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=for-the-badge&logo=windows-terminal&logoColor=white) ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![.Net](https://img.shields.io/badge/.NET-5C2D91?style=for-the-badge&logo=.net&logoColor=white) ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) ![Laravel](https://img.shields.io/badge/laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white) ![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Nodemon](https://img.shields.io/badge/NODEMON-%23323330.svg?style=for-the-badge&logo=nodemon&logoColor=%BBDEAD) ![OpenCV](https://img.shields.io/badge/opencv-%23white.svg?style=for-the-badge&logo=opencv&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-%23EC5990.svg?style=for-the-badge&logo=reacthookform&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![WordPress](https://img.shields.io/badge/WordPress-%23117AC9.svg?style=for-the-badge&logo=WordPress&logoColor=white) ![MicrosoftSQLServer](https://img.shields.io/badge/Microsoft%20SQL%20Server-CC2927?style=for-the-badge&logo=microsoft%20sql%20server&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Adobe](https://img.shields.io/badge/adobe-%23FF0000.svg?style=for-the-badge&logo=adobe&logoColor=white) ![Adobe Creative Cloud](https://img.shields.io/badge/Adobe%20Creative%20Cloud-DA1F26.svg?style=for-the-badge&logo=Adobe%20Creative%20Cloud&logoColor=white) ![Adobe Illustrator](https://img.shields.io/badge/adobe%20illustrator-%23FF9A00.svg?style=for-the-badge&logo=adobe%20illustrator&logoColor=white) ![Adobe Photoshop](https://img.shields.io/badge/adobe%20photoshop-%2331A8FF.svg?style=for-the-badge&logo=adobe%20photoshop&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Meta](https://img.shields.io/badge/Meta-%230467DF.svg?style=for-the-badge&logo=Meta&logoColor=white) ![Jira](https://img.shields.io/badge/jira-%230A0FFF.svg?style=for-the-badge&logo=jira&logoColor=white)
+# 📊 GitHub Stats:
+![](https://github-readme-stats.shion.dev/api?username=Labiba-Rahman-Oroni&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
+![](https://streak-stats.demolab.com/?user=Labiba-Rahman-Oroni&theme=dark&hide_border=false)<br/>
+![](https://github-readme-stats.shion.dev/api/top-langs/?username=Labiba-Rahman-Oroni&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
 
-**A day planner that works out where everything fits, and changes nothing until you say yes.**
+---
+[![](https://komarev.com/ghpvc/?username=Labiba-Rahman-Oroni&icon=0&color=0)](https://visitcount.itsvg.in)
 
-Tasks, calendar, priority matrix, habits, focus timer and progress in one app.<br>
-On a computer or a phone, offline too, in sync between your devices.
-
-[Open the app](https://smartday.konporeba.workers.dev) · [All features](docs/features.md) · [How it is built](docs/architecture.md) · [Putting it live](docs/deployment.md)
-
-</div>
-
-![The Plan page: decisions about overdue tasks on the left, tomorrow with its free time filled on the right](docs/images/plan.webp)
-
-> Sign-up is limited to approved email addresses. Anyone can [try the demo](#try-it) on their own computer.
-
-## Highlights
-
-### 🗓️ Plan tomorrow in a minute
-
-SmartDay goes through what is overdue, missed or too much, suggests an answer to each, and gives the other tasks a time. Adjust it by dragging, or say it: *"keep Tuesday evening free"*. Meetings never move, and one Undo takes it all back. [More](docs/features.md#plan)
-
-### 💬 Ask about your time
-
-*"How does my week look?"* *"What keeps slipping?"* The answers come with your real tasks and bars of how full each day is. Ask can also suggest changes for you to approve. [More](docs/features.md#ask)
-
-![Ask answers with a chart of how full the days are and the tasks that keep slipping](docs/images/ask.webp)
-
-### 🎙️ Turn meetings into next steps
-
-Connect Wispr Flow or paste your notes, and Claude finds the next steps. For each, choose *My task*, *Follow up* or *Skip*. A screenshot of your Outlook calendar is enough to add the meetings themselves. [More](docs/features.md#meetings)
-
-![The next steps found in the notes of a meeting, each with My task, Follow up or Skip](docs/images/meetings.webp)
-
-### 🎯 See what matters, and what you avoid
-
-The matrix sorts tasks by urgency and importance. Every task also counts how often you postponed it, and after five times SmartDay offers a first step of 15 minutes or less. [More](docs/features.md#matrix)
-
-![The matrix: four boxes by urgency and importance](docs/images/matrix.webp)
-
-### 📱 At home on your phone
-
-| Today | Calendar | Habits |
-| :---: | :---: | :---: |
-| ![Today on a phone](docs/images/phone-today.webp) | ![The calendar on a phone](docs/images/phone-calendar.webp) | ![Habits on a phone](docs/images/phone-habits.webp) |
-
-## And also
-
-| Feature | In short |
-| --- | --- |
-| ✅ **[Tasks](docs/features.md#tasks)** | Lists, nested tags, subtasks, checklists, rich notes, files and templates, as a list, board or timeline |
-| ⌨️ **[Dates in words](docs/features.md#tasks)** | Type "tomorrow 9:15" or "jutro o 15" |
-| 🔁 **[Repeats and reminders](docs/features.md#repeats-and-reminders)** | Flexible rules, with notifications on every device you choose |
-| 📅 **[Calendar](docs/features.md#calendar)** | From a single day to a year; drag to move or resize |
-| ⏳ **[Waiting for someone](docs/features.md#waiting-for-someone)** | Hand a task over and be asked to check on it |
-| ✨ **[Help with tasks](docs/features.md#help-with-tasks)** | Clearer titles, the right list and tags, and a tidy-up of old tasks |
-| 🌱 **[Habits, focus and progress](docs/features.md#habits-focus-and-progress)** | Streaks, a timer, and charts of what you got done |
-| 🌗 **[Light and dark](docs/features.md#light-and-dark)** | Changes with the time of day |
-| 💾 **[Backup](docs/features.md#backup)** | Everything in one file, and tasks as CSV |
-
-## Your data
-
-- **On your device first.** Every change is saved there, then synced. Rows in the database are private to their owner.
-- **AI has limits.** Claude, by Anthropic, gets only what a feature needs. [See what is sent, and when](docs/features.md#what-is-sent-to-claude).
-
-## Try it
-
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:5199/?demo for made-up data and no account. Its AI answers are made up too, so nothing is sent to Claude.
-
-Before sending a change, run `npm run typecheck` and `npm test`.
-
-**Built with** React, TypeScript, Vite, Dexie, Supabase, Cloudflare Workers and Claude. The [code map](docs/architecture.md) shows where everything is.
-
-## Licence
-
-MIT, see [LICENSE](LICENSE). The Geist fonts in `public/fonts/` have a licence of their own, the SIL Open Font License in `public/fonts/OFL.txt`.
+<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->

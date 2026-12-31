@@ -32,7 +32,7 @@ create index tasks_ringing on public.tasks (user_id) where status = 0 and delete
 
 select cron.schedule('smartday-remind', '* * * * *', $$
   select net.http_post(
-    url := 'https://kkuttvsacfdmxafknbht.supabase.co/functions/v1/remind',
+    url := 'https://lwzckexwytacakrsrgbx.supabase.co/functions/v1/remind',
     headers := jsonb_build_object('content-type', 'application/json', 'x-tick', (select tick_secret from private.push_state)),
     body := '{}'::jsonb, timeout_milliseconds := 20000)
   where exists (select 1 from public.push_devices)
