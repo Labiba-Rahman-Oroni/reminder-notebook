@@ -18,7 +18,7 @@ precacheAndRoute(self.__WB_MANIFEST);
 registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html')));
 
 self.addEventListener('push', (e) => {
-  let n: Notice = { title: 'SmartDay', body: 'Something is due.', tag: 'smartday', url: '/tasks/today' };
+  let n: Notice = { title: 'Reminder Notebook', body: 'Something is due.', tag: 'smartday', url: '/tasks/today' };
   try {
     n = { ...n, ...(e.data?.json() as Notice) };
   } catch {

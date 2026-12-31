@@ -134,7 +134,7 @@ Deno.serve(async (req) => {
   return reply({
     sent: await push(id, [
       {
-        title: 'SmartDay reminders work',
+        title: 'Reminder Notebook reminders work',
         body: 'You will see your tasks here.',
         tag: 'test',
         url: '/tasks/today',

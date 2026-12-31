@@ -6,7 +6,7 @@ import { inWindow } from '@/lib/wispr';
 import { Title } from '@/ui';
 
 /**
- * Where a sign-in to another app ends when it may have had a window of its own. It needs no sign-in to SmartDay.
+ * Where a sign-in to another app ends when it may have had a window of its own. It needs no sign-in to Reminder Notebook.
  * When it is the window of the app itself, there is nothing to close, and it goes on to the meetings.
  */
 export function ConnectedPage() {
@@ -28,12 +28,12 @@ export function ConnectedPage() {
         <Title title={ok ? 'Wispr Flow is connected' : 'That did not work'} />
         <p className="muted">
           {ok
-            ? 'Close this window to go back to SmartDay. Your meetings are there.'
+            ? 'Close this window to go back to Reminder Notebook. Your meetings are there.'
             : 'Close this window and connect again from the Meetings page.'}
         </p>
         {home && (
           <button className="btn" onClick={open}>
-            Open SmartDay here
+            Open Reminder Notebook here
           </button>
         )}
       </div>

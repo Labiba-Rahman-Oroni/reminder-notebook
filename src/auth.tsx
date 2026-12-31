@@ -104,7 +104,9 @@ function SignIn({ reset, onReset }: { reset: boolean; onReset: () => void }) {
     setBusy(false);
     if (error)
       setNote(
-        /database error/i.test(error.message) ? 'This address is not approved for SmartDay.' : error.message,
+        /database error/i.test(error.message)
+          ? 'This address is not approved for Reminder Notebook.'
+          : error.message,
       );
     else if (reset) onReset();
     else if (mode === 'forgot') setNote('If that address has an account, a reset link is on its way.');
@@ -122,7 +124,7 @@ function SignIn({ reset, onReset }: { reset: boolean; onReset: () => void }) {
     <main className="signin">
       <form onSubmit={submit}>
         <img src="/icon.svg" alt="" />
-        <Title kicker="SmartDay" title={title} mark={mark} />
+        <Title kicker="Reminder Notebook" title={title} mark={mark} />
         {!reset && (
           <input
             className="field"

@@ -16,6 +16,7 @@ import {
 import { lazy, type ReactNode, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AuthGate } from './auth';
+import { Conflicts } from './components/conflicts';
 import { FocusEngine } from './components/focus-run';
 import { Palette } from './components/palette';
 import { QuickAdd } from './components/quick-add';
@@ -76,6 +77,7 @@ export function App() {
               <Reminders />
               <Toaster />
               <Asker />
+              <Conflicts />
             </DataProvider>
           )}
         </AuthGate>
@@ -235,7 +237,7 @@ function Shell() {
   return (
     <div className="shell">
       <nav className="rail" aria-label="Main">
-        <img src="/icon.svg" alt="SmartDay" />
+        <img src="/icon.svg" alt="Reminder Notebook" />
         {links.map(link)}
         <span className="gap" />
         {/* Syncing goes by itself, so it shows only when it cannot. */}

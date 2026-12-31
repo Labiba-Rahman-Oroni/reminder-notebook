@@ -83,7 +83,7 @@ export function HabitsPage() {
   const [amount, setAmount] = useState<{ habit: Habit; value: number } | null>(null);
   const taps = useRef<Promise<void>>(Promise.resolve());
   useEffect(() => {
-    document.title = 'Habits · SmartDay';
+    document.title = 'Habits · Reminder Notebook';
   }, []);
   const rows = useLiveQuery(
     async () => ({

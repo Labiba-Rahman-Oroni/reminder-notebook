@@ -235,7 +235,7 @@ export function MatrixPage() {
   const [held, setHeld] = useState<Task | null>(null);
   const [folded, setFolded] = useFolds();
   useEffect(() => {
-    document.title = 'Matrix · SmartDay';
+    document.title = 'Matrix · Reminder Notebook';
   }, []);
   const files = useLiveQuery(
     async () =>

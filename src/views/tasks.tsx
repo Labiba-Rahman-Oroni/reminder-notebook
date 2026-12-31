@@ -230,7 +230,7 @@ export function TasksPage() {
   }, [scope]);
   const title = row ? displayName(row.name) : (SMART[scope as SmartId] ?? 'Tasks');
   useEffect(() => {
-    document.title = `${title} · SmartDay`;
+    document.title = `${title} · Reminder Notebook`;
   }, [title]);
   const saved: Partial<ViewOptions> = row ?? prefs.views[scope] ?? {};
   const group = (saved.group_by ??

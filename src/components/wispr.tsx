@@ -89,7 +89,7 @@ export function WisprMeetings({
         <p className="muted">
           {away
             ? 'Sign in at Wispr Flow in the window that opened, and allow it there. Your meetings appear here when you come back.'
-            : 'You sign in at Wispr Flow and allow it there. SmartDay then lists your meetings and reads the notes of those you open. It never reads transcripts and changes nothing there.'}
+            : 'You sign in at Wispr Flow and allow it there. Reminder Notebook then lists your meetings and reads the notes of those you open. It never reads transcripts and changes nothing there.'}
         </p>
         {trouble}
         <div className="row wrap">

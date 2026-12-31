@@ -25,7 +25,7 @@ const range = (from: number, to: number) => `${clockText(from)}–${clockText(to
 export const picturesIn = (d: { files: FileList | null } | null) =>
   [...(d?.files ?? [])].filter((f) => f.type.startsWith('image/'));
 
-/** Reads pictures of the work calendar and brings SmartDay in line with them, once the owner agrees. */
+/** Reads pictures of the work calendar and brings Reminder Notebook in line with them, once the owner agrees. */
 export function OutlookModal({
   files,
   onFiles,
@@ -257,8 +257,8 @@ export function OutlookModal({
       )}
       <footer className="outlook-foot">
         <p className="muted small grow">
-          Anthropic reads the picture for SmartDay and normally deletes it within 30 days. SmartDay does not
-          keep it.
+          Anthropic reads the picture for Reminder Notebook and normally deletes it within 30 days. Reminder
+          Notebook does not keep it.
         </p>
         {adds.length > 0 && own.length > 1 && (
           <Select
@@ -288,7 +288,7 @@ export function OutlookModal({
 function note({ meeting: m, state, block }: Found, on: boolean): string {
   const day = block && (block.day === m.day ? '' : `${dayText(block.day)}, `);
   const was = block && `${day}${block.whole ? 'that day, without a time' : range(block.from, block.to)}`;
-  if (state === 'same') return 'Already in SmartDay';
+  if (state === 'same') return 'Already in Reminder Notebook';
   if (state === 'over') return 'Already over';
   if (state === 'cancelled') return 'Cancelled in Outlook';
   if (state === 'maybe')
@@ -296,9 +296,10 @@ function note({ meeting: m, state, block }: Found, on: boolean): string {
       ? `Added next to “${block!.task.title}”`
       : `Is this “${block!.task.title}”, ${was}? Tick to add it too`;
   if (state === 'moved' && block!.whole)
-    return on ? 'In SmartDay without a time. It gets this one' : 'Stays without a time';
+    return on ? 'In Reminder Notebook without a time. It gets this one' : 'Stays without a time';
   if (state === 'moved') return on ? `Moves here from ${was}` : `Stays at ${was}`;
-  if (state === 'elsewhere') return on ? `Added next to the one there: ${was}` : `In SmartDay: ${was}`;
+  if (state === 'elsewhere')
+    return on ? `Added next to the one there: ${was}` : `In Reminder Notebook: ${was}`;
   const hard = m.unclear.join(' and ');
   return hard ? `New. The ${hard} ${m.unclear.length > 1 ? 'are' : 'is'} hard to read, please check` : 'New';
 }
@@ -405,7 +406,7 @@ function Missing({ gone: g, out, onPick }: { gone: Gone; out: boolean; onPick: (
         {dayText(b.day)}, {range(b.from, b.to)}.{' '}
         {cancelled
           ? 'Outlook shows it as cancelled.'
-          : 'In SmartDay, but not in the picture. Was it cancelled?'}
+          : 'In Reminder Notebook, but not in the picture. Was it cancelled?'}
       </p>
       <div className="choices" role="group" aria-label={`What to do with ${b.task.title}`}>
         {options.map(([label, value]) => (

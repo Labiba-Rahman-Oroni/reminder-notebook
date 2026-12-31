@@ -33,7 +33,7 @@ export function StatsPage() {
   const [p, setP] = useState<Period>('week');
   const [day, setDay] = useState(today);
   useEffect(() => {
-    document.title = 'Progress · SmartDay';
+    document.title = 'Progress · Reminder Notebook';
   }, []);
   const totals = useLiveQuery(async () => {
     const first = await db.rows('tasks').where('completed_at').above('').first();

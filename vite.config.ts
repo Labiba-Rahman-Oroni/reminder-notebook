@@ -15,8 +15,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectManifest: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
       manifest: {
-        name: 'SmartDay',
-        short_name: 'SmartDay',
+        name: 'Reminder Notebook',
+        short_name: 'Reminder Notebook',
         description: 'Tasks, calendar, habits and focus in one calm place.',
         start_url: '/',
         display: 'standalone',

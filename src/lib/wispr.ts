@@ -7,7 +7,7 @@ import type { Listing, Meeting, Trouble, Wish } from './notetaker';
 import { supabase } from './sync';
 
 const WHY: Record<Trouble | 'offline', string> = {
-  'signed-out': 'Your sign-in to SmartDay has run out. Sign in again first.',
+  'signed-out': 'Your sign-in to Reminder Notebook has run out. Sign in again first.',
   'not-connected': 'The connection to Wispr Flow has ended. Connect it again.',
   refused: 'Wispr Flow did not allow this.',
   busy: 'Too many requests at the moment. A minute usually helps.',

@@ -126,7 +126,7 @@ export function AskPage() {
     <div className={`ask-page${shown && !small ? ' open' : ''}`}>
       <section className="chat" aria-label="Ask">
         <header className="head">
-          <Title kicker="Ask SmartDay" title="Chat" />
+          <Title kicker="Ask Reminder Notebook" title="Chat" />
           <button
             className="icon-btn"
             aria-label="Earlier conversations"

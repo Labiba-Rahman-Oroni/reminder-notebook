@@ -90,7 +90,7 @@ export function MeetingsPage() {
   const [pasting, setPasting] = useState(false);
   const [draft, setDraft] = useState({ title: '', day: today, notes: '' });
   useEffect(() => {
-    document.title = 'Meetings · SmartDay';
+    document.title = 'Meetings · Reminder Notebook';
   }, []);
   const read = (e: FormEvent) => {
     e.preventDefault();

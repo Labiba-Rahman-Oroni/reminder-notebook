@@ -156,7 +156,7 @@ export function PlanPage() {
   const [timing, setTiming] = useState<{ task: Task; point: Point; then?: () => void } | null>(null);
   const press = useRef({ x: innerWidth / 2 - 240, y: 120 });
   useEffect(() => {
-    document.title = 'Plan · SmartDay';
+    document.title = 'Plan · Reminder Notebook';
     const down = (e: globalThis.PointerEvent) => (press.current = { x: e.clientX, y: e.clientY });
     addEventListener('pointerdown', down, true);
     return () => removeEventListener('pointerdown', down, true);

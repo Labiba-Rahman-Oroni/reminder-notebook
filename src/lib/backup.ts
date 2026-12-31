@@ -21,10 +21,10 @@ export function readBackup(text: string): Backup {
   try {
     data = JSON.parse(text) as Backup;
   } catch {
-    throw new Error('This file is not a SmartDay backup.');
+    throw new Error('This file is not a Reminder Notebook backup.');
   }
   if (data?.app !== 'smartday' || data.version !== 1 || typeof data.tables !== 'object')
-    throw new Error('This file is not a SmartDay backup.');
+    throw new Error('This file is not a Reminder Notebook backup.');
   return data;
 }
 /** Puts every row back as it was in the file. Rows made since then stay. */

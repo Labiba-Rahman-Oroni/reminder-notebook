@@ -36,7 +36,9 @@ export async function write(changes: Change[], store: SmartDayDB = db): Promise<
       await rows.put(after);
       const sent: Record<string, unknown> = before ? { ...patch } : { ...(after as object) };
       delete sent.updated_at;
-      await store.outbox.add({ table, id, patch: sent } as OutboxEntry);
+      const entry: OutboxEntry = { table, id, patch: sent };
+      if (before) entry.base = back;
+      await store.outbox.add(entry);
     }
   });
   onWrite();
@@ -117,7 +119,10 @@ export async function writeMany(changes: Change[], store: SmartDayDB = db): Prom
           list.map((c, i) => {
             const patch: Record<string, unknown> = before[i] ? { ...c.patch } : { ...after[i] };
             delete patch.updated_at;
-            return { table, id: c.id, patch } as OutboxEntry;
+            const was = before[i];
+            const entry: OutboxEntry = { table, id: c.id, patch };
+            if (was) entry.base = Object.fromEntries(Object.keys(patch).map((k) => [k, was[k] ?? null]));
+            return entry;
           }),
         );
       }

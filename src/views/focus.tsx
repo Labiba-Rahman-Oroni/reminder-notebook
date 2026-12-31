@@ -69,7 +69,7 @@ export function FocusPage() {
       : '00:00';
 
   useEffect(() => {
-    document.title = run ? `${digits} · ${PHASE[run.phase]}` : 'Focus · SmartDay';
+    document.title = run ? `${digits} · ${PHASE[run.phase]}` : 'Focus · Reminder Notebook';
   }, [digits, run?.phase]);
   useEffect(() => {
     const id = params.get('task');

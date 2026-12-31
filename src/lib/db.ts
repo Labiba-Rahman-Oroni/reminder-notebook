@@ -2,7 +2,23 @@ import Dexie, { type Table } from 'dexie';
 import type { Chat } from './ask';
 import type { TableName, Tables } from './types';
 
-export type OutboxEntry = { seq?: number; table: TableName; id: string; patch: Record<string, unknown> };
+export type OutboxEntry = {
+  seq?: number;
+  table: TableName;
+  id: string;
+  patch: Record<string, unknown>;
+  /** What the changed fields held before. Not there for a new row. */
+  base?: Record<string, unknown>;
+  /** It was sent before, so the server may have it although no answer came back. */
+  tried?: boolean;
+};
+/** A change of a task that was not saved, because another device had changed the same thing. */
+export type Conflict = {
+  id: string;
+  patch: Record<string, unknown>;
+  /** What both devices changed. */
+  fields: string[];
+};
 
 const STORES: Record<TableName, string> = {
   folders: 'id',
@@ -25,6 +41,8 @@ export const TABLES = Object.keys(STORES) as TableName[];
 export class SmartDayDB extends Dexie {
   outbox!: Table<OutboxEntry, number>;
   meta!: Table<{ key: string; value: unknown }, string>;
+  /** Changes that wait until the owner has chosen between two devices. */
+  conflicts!: Table<Conflict, string>;
   /** Conversations with Ask. They stay on this device. */
   chats!: Table<Chat, string>;
   constructor(name = 'smartday') {
@@ -51,6 +69,7 @@ export class SmartDayDB extends Dexie {
     this.version(4).stores({ chats: 'id, at' });
     // A conversation can belong to a task.
     this.version(5).stores({ chats: 'id, at, task' });
+    this.version(6).stores({ conflicts: 'id' });
   }
   rows<T extends TableName>(name: T): Table<Tables[T], string> {
     return this.table(name);
@@ -59,7 +78,9 @@ export class SmartDayDB extends Dexie {
 /** The made-up demo data keeps to its own database, so it can never reach a real account. */
 export const demo =
   import.meta.env?.DEV &&
+  // Newer versions of Node have a sessionStorage too, but no location.
   typeof sessionStorage !== 'undefined' &&
+  typeof location !== 'undefined' &&
   (location.search.includes('demo') || sessionStorage.getItem('demo') === '1');
 export const db = new SmartDayDB(demo ? 'smartday-demo' : 'smartday');
 export const newId = () => crypto.randomUUID();

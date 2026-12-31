@@ -93,7 +93,7 @@ export function CalendarPage() {
   const [menu, setMenu] = useState<{ task: Task; point: Point; key: string } | null>(null);
   const [hide, setHide] = useState<string[]>([]);
   useEffect(() => {
-    document.title = 'Calendar · SmartDay';
+    document.title = 'Calendar · Reminder Notebook';
   }, []);
   const setView = (v: string) => {
     setLocal(v);

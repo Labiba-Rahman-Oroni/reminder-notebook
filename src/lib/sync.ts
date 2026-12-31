@@ -1,7 +1,7 @@
 import { createClient, type Session } from '@supabase/supabase-js';
-import { db, type OutboxEntry, TABLES } from './db';
-import { setOnWrite } from './store';
-import type { TableName } from './types';
+import { type Conflict, db, type OutboxEntry, TABLES } from './db';
+import { commit, setOnWrite } from './store';
+import type { TableName, Task } from './types';
 
 /** The session is kept next to the data, where the service worker can reach it too. */
 const storage = {
@@ -99,11 +99,71 @@ export function batches(entries: OutboxEntry[]) {
   );
 }
 
+export type Edit = { id: string; patch: Record<string, unknown>; seen: Record<string, unknown[]> };
+/**
+ * One edit per task, with the values this device knew for each field: the one before its first change, and any it
+ * sent before, as the answer to that may have been lost. The server saves an edit only when it still holds one of them.
+ */
+export function editsOf(entries: OutboxEntry[]): Edit[] {
+  const edits = new Map<string, Edit>();
+  for (const { id, patch, base, tried } of entries) {
+    const edit = edits.get(id) ?? { id, patch: {}, seen: {} };
+    for (const [key, value] of Object.entries(patch)) {
+      const seen = (edit.seen[key] ??= base && key in base ? [base[key]] : []);
+      if (tried) seen.push(value);
+      edit.patch[key] = value;
+    }
+    edits.set(id, edit);
+  }
+  return [...edits.values()];
+}
+type Refused = { id: string; fields: string[]; row: Record<string, unknown> };
+
+/** Sends changes of tasks. One that would replace a newer change of another device is set aside, to be asked about. */
+async function pushTasks(entries: OutboxEntry[]) {
+  const edits = editsOf(entries);
+  for (let i = 0; i < edits.length; i += CHUNK) {
+    const part = edits.slice(i, i + CHUNK);
+    const ids = new Set(part.map((e) => e.id));
+    const sent = entries.filter((e) => ids.has(e.id)).map((e) => e.seq!);
+    await db.outbox.where('seq').anyOf(sent).modify({ tried: true });
+    const { data, error } = await supabase.rpc('save_tasks', { edits: part });
+    if (error) throw new Error(`tasks: ${error.message}`);
+    await db.transaction('rw', [db.rows('tasks'), db.outbox, db.conflicts], async () => {
+      await db.outbox.bulkDelete(sent);
+      for (const { id, fields, row } of (data ?? []) as Refused[]) {
+        const patch = part.find((e) => e.id === id)!.patch;
+        const before = await db.conflicts.get(id);
+        await db.conflicts.put({
+          id,
+          patch: { ...before?.patch, ...patch },
+          fields: [...new Set([...(before?.fields ?? []), ...fields])],
+        });
+        // The device shows what the server has, and what was changed here since then on top.
+        const later = await db.outbox.where('[table+id]').equals(['tasks', id]).sortBy('seq');
+        await db
+          .rows('tasks')
+          .put(Object.assign(normalise(row), ...later.map((e) => e.patch)) as unknown as Task);
+      }
+    });
+    setState({ pending: await db.outbox.count() });
+  }
+}
+/** Ends a conflict: with this device's change after all, or with what is there now. */
+export async function settle({ id, patch }: Conflict, mine: boolean) {
+  await db.conflicts.delete(id);
+  if (!mine) return;
+  const now = await db.rows('tasks').get(id);
+  const back = now?.deleted_at && !('deleted_at' in patch) ? { deleted_at: null } : {};
+  await commit('Used the change of this device', [{ table: 'tasks', id, patch: { ...patch, ...back } }]);
+}
+
 async function push() {
   for (;;) {
     const entries = await db.outbox.orderBy('seq').limit(2000).toArray();
     if (!entries.length) return;
-    for (const { table, rows } of batches(entries)) {
+    await pushTasks(entries.filter((e) => e.table === 'tasks'));
+    for (const { table, rows } of batches(entries.filter((e) => e.table !== 'tasks'))) {
       const { error } = await supabase
         .from(table)
         .upsert(rows as never, { onConflict: 'id', defaultToNull: false });

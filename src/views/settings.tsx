@@ -69,7 +69,7 @@ const KEYS: [string, string][] = [
 export function SettingsPage() {
   const part = useLocation().hash.slice(1) || 'look';
   useEffect(() => {
-    document.title = 'Settings · SmartDay';
+    document.title = 'Settings · Reminder Notebook';
   }, []);
   useEffect(() => {
     document.querySelector('.settings nav .active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -345,12 +345,12 @@ function Tasks() {
   );
 }
 const PUSH: Record<PushState, string> = {
-  on: 'This device gets your reminders, also when SmartDay is closed.',
+  on: 'This device gets your reminders, also when Reminder Notebook is closed.',
   off: 'Turn this on to get reminders on this device. Without it, none appear here.',
   denied:
-    'Notifications for SmartDay are blocked in this browser. Allow them in the browser or phone settings, then come back.',
+    'Notifications for Reminder Notebook are blocked in this browser. Allow them in the browser or phone settings, then come back.',
   install:
-    'On an iPhone or iPad, first add SmartDay to the Home Screen: tap Share, then “Add to Home Screen”. Open it from there and turn reminders on here.',
+    'On an iPhone or iPad, first add Reminder Notebook to the Home Screen: tap Share, then “Add to Home Screen”. Open it from there and turn reminders on here.',
   unsupported:
     'This browser cannot show notifications, so no reminders appear here. Turn them on on another device.',
 };
@@ -646,7 +646,7 @@ function DataPart() {
           className="btn"
           onClick={() =>
             void makeBackup().then((b) =>
-              saveFile(`smartday-${stamp}.json`, JSON.stringify(b), 'application/json'),
+              saveFile(`reminder-notebook-${stamp}.json`, JSON.stringify(b), 'application/json'),
             )
           }
         >
@@ -657,7 +657,9 @@ function DataPart() {
       <Opt name="Tasks as a spreadsheet" hint="A CSV file for Excel, Numbers or Sheets">
         <button
           className="btn"
-          onClick={() => void makeCsv().then((t) => saveFile(`smartday-tasks-${stamp}.csv`, t, 'text/csv'))}
+          onClick={() =>
+            void makeCsv().then((t) => saveFile(`reminder-notebook-tasks-${stamp}.csv`, t, 'text/csv'))
+          }
         >
           <Download size={16} />
           Save
@@ -694,7 +696,7 @@ function Account() {
     void supabase.auth.getSession().then(({ data }) => setSession(data.session));
   }, []);
   const out = async () => {
-    const n = getSyncState().pending;
+    const n = getSyncState().pending + (await db.conflicts.count());
     const sure = await ask(
       n
         ? {
