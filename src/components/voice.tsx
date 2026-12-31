@@ -2,10 +2,12 @@ import { Mic, Square } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useData } from '@/data';
 import { fromDay } from '@/lib/dates';
+import { record } from '@/lib/ear';
+import { read } from '@/lib/reader';
 import { undo } from '@/lib/store';
 import { type Lang, listen, type Listening, type Trouble } from '@/lib/speech';
 import type { Task } from '@/lib/types';
-import { answered, type Item, missing, type Question, understand, type Understood } from '@/lib/understand';
+import { answered, type Item, missing, type Question, type Understood } from '@/lib/understand';
 import {
   asNote,
   finishSpoken,
@@ -23,6 +25,9 @@ const SAYS = {
     title: 'Speak',
     start: 'Tap the microphone and speak',
     hearing: 'Listening…',
+    thinking: 'Understanding…',
+    listener: 'Who listens',
+    away: 'Cloudflare cannot listen just now, so Chrome does. Please say it again.',
     stop: 'I am done speaking',
     type: 'Or type it here',
     send: 'Send',
@@ -55,6 +60,9 @@ const SAYS = {
     title: 'কথা বলো',
     start: 'মাইক্রোফোনে চাপ দিয়ে কথা বলো',
     hearing: 'শুনছি…',
+    thinking: 'বুঝছি…',
+    listener: 'কে শুনবে',
+    away: 'Cloudflare এখন শুনতে পারছে না, তাই Chrome শুনছে। আরেকবার বলো।',
     stop: 'আমার বলা শেষ',
     type: 'অথবা এখানে লেখো',
     send: 'পাঠাও',
@@ -158,6 +166,9 @@ type Step =
   | { at: 'told'; text: string; said?: string; undo?: boolean };
 const KEY = 'voice-lang';
 
+type Listener = 'cloudflare' | 'chrome';
+const LISTENER = 'voice-listener';
+
 /** Speak, and it is put away. It asks only for what is missing, and says what it saved. */
 export function VoiceWindow({ onClose, onOpen }: { onClose: () => void; onOpen: (id: string) => void }) {
   const data = useData();
@@ -172,29 +183,62 @@ export function VoiceWindow({ onClose, onOpen }: { onClose: () => void; onOpen: 
   const [trouble, setTrouble] = useState<Trouble | null>(null);
   const ear = useRef<Listening | null>(null);
   const busy = useRef(false);
+  const [listener, setListener] = useState<Listener>(() =>
+    localStorage.getItem(LISTENER) === 'chrome' ? 'chrome' : 'cloudflare',
+  );
+  /** Cloudflare could not listen, so Chrome does until this window is closed. */
+  const lost = useRef(false);
+  const [away, setAway] = useState(false);
+  const [thinking, setThinking] = useState(false);
+  /** The window was closed while the AI was still reading: then nothing is saved unseen. */
+  const gone = useRef(false);
 
-  const hear = (step: Step, inLang = lang) => {
+  const hear = (step: Step, inLang = lang, by = listener) => {
     ear.current?.cancel();
     setTrouble(null);
+    setAway(false);
+    setThinking(false);
     setWords('');
     setHearing(true);
-    ear.current = listen(inLang, {
-      words: setWords,
-      end: (text) => {
+    const end = (text: string) => {
+      setHearing(false);
+      setThinking(false);
+      setWords(text);
+      void take(text, step, true);
+    };
+    const failed = (t: Trouble) => {
+      setHearing(false);
+      setThinking(false);
+      // After a question that need not be answered, silence is an answer too.
+      if (!(t === 'silent' && step.at === 'saved')) setTrouble(t);
+    };
+    const chrome = () => {
+      ear.current = listen(inLang, { words: setWords, end, trouble: failed });
+    };
+    if (by === 'chrome' || lost.current) return chrome();
+    ear.current = record(inLang, {
+      sent: () => {
         setHearing(false);
-        setWords(text);
-        void take(text, step, true);
+        setThinking(true);
       },
-      trouble: (t) => {
-        setHearing(false);
-        // After a question that need not be answered, silence is an answer too.
-        if (!(t === 'silent' && step.at === 'saved')) setTrouble(t);
+      end,
+      trouble: failed,
+      away: (spoken) => {
+        lost.current = true;
+        setThinking(false);
+        setHearing(true);
+        setAway(spoken);
+        chrome();
       },
     });
   };
   useEffect(() => {
+    gone.current = false;
     hear({ at: 'start' });
-    return () => ear.current?.cancel();
+    return () => {
+      gone.current = true;
+      ear.current?.cancel();
+    };
   }, []);
 
   /** Shows the next step, and listens for the answer when the last one was spoken. */
@@ -264,7 +308,10 @@ export function VoiceWindow({ onClose, onOpen }: { onClose: () => void; onOpen: 
         }
         // Not a time: something new was said.
       }
-      await settle(understand(text), spoken);
+      setThinking(true);
+      const u = await read(text).finally(() => setThinking(false));
+      if (gone.current) return;
+      await settle(u, spoken);
     } catch (e) {
       console.error(e);
       setStep({ at: 'told', text: say.failed });
@@ -303,6 +350,21 @@ export function VoiceWindow({ onClose, onOpen }: { onClose: () => void; onOpen: 
             setLang(l);
             localStorage.setItem(KEY, l);
             if (hearing) hear(step, l);
+          }}
+        />
+        <Seg
+          fill
+          label={say.listener}
+          value={listener}
+          options={[
+            ['cloudflare', 'Cloudflare'],
+            ['chrome', 'Chrome'],
+          ]}
+          onChange={(l) => {
+            setListener(l);
+            localStorage.setItem(LISTENER, l);
+            lost.current = false;
+            if (hearing) hear(step, lang, l);
           }}
         />
         {step.at === 'saved' && <Kept step={step} lang={lang} onOpen={onOpen} />}
@@ -351,6 +413,7 @@ export function VoiceWindow({ onClose, onOpen }: { onClose: () => void; onOpen: 
           type="button"
           className={`ear${hearing ? ' on' : ''}`}
           aria-label={hearing ? say.stop : say.start}
+          disabled={thinking}
           onClick={() => (hearing ? ear.current?.finish() : question ? hear(step) : fresh())}
         >
           {hearing ? <Square size={26} /> : <Mic size={32} />}
@@ -358,6 +421,16 @@ export function VoiceWindow({ onClose, onOpen }: { onClose: () => void; onOpen: 
         <p className="heard" aria-live="polite">
           {trouble ? TROUBLE[trouble][lang] : words || (hearing ? say.hearing : say.start)}
         </p>
+        {away && (
+          <p className="heard" role="status">
+            {say.away}
+          </p>
+        )}
+        {thinking && (
+          <p className="heard" role="status">
+            {say.thinking}
+          </p>
+        )}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -379,7 +452,7 @@ export function VoiceWindow({ onClose, onOpen }: { onClose: () => void; onOpen: 
             }}
             onChange={(e) => setTyped(e.target.value)}
           />
-          <button className="btn main" disabled={!typed.trim()}>
+          <button className="btn main" disabled={thinking || !typed.trim()}>
             {say.send}
           </button>
         </form>

@@ -7,8 +7,15 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+  },
+  // Listens to what is said and reads it. On the free plan it stops for the day when the free amount is used up.
+  "ai": { "binding": "AI" },
+  // Public values, the same as in .env. They are used to check who is signed in.
+  "vars": {
+    "SUPABASE_URL": "https://lwzckexwytacakrsrgbx.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_BU7_O2zmQXiNnP6oNGGGmQ_RJK2Tk1J",
   },
   "workers_dev": true,
-  "previews": {}
+  "previews": {},
 }

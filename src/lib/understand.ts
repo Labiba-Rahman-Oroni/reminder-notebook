@@ -1,7 +1,7 @@
 /**
  * Turns what someone says, in Bangla, English or both at once, into exams, deadlines, tasks and study notes.
  * It works on the device with rules alone: nothing is sent anywhere and nothing is guessed. What is missing or can
- * mean two things becomes a question.
+ * mean two things becomes a question. reader.ts asks a free AI first, and uses this to check it and to do without it.
  */
 import { addDays, dayKey, fromDay, weekday } from './dates';
 
@@ -627,7 +627,7 @@ function nameOf(text: string, todo: boolean): string {
   return titled(s);
 }
 const SKILL = `${EXAM}|speaking|writing|reading|listening|oral|written|practical|grammar|midterm|mid|final|class|lab|${DEADLINE}|${EVENT}`;
-function subjectOf(title: string): string | null {
+export function subjectOf(title: string): string | null {
   const s = trimmed(title.replace(rx(SKILL, 'giu'), ' '));
   return s && s.split(' ').length <= 4 ? titled(s) : null;
 }
@@ -652,6 +652,9 @@ function named(title: string): string {
   }
   return before.split(' ').length > 2 && rx(SKILL).test(after) ? titled(`${name} ${after}`) : title;
 }
+/** The day and the hour that a few words name. */
+export const dayIn = (text: string, today: string) => cutDay(plain(text), today)?.value ?? null;
+export const clockIn = (text: string) => cutClock(plain(text))?.value ?? null;
 /** How much of a plan can be read from these words. The best of several guesses at what was said has the most. */
 export function sense(text: string, now = new Date()): number {
   const s = plain(text);
