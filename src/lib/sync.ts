@@ -1,7 +1,7 @@
 import { createClient, type Session } from '@supabase/supabase-js';
-import { type Conflict, db, type OutboxEntry, TABLES } from './db';
+import { type Conflict, db, newId, type OutboxEntry, TABLES } from './db';
 import { commit, setOnWrite } from './store';
-import type { TableName, Task } from './types';
+import type { DiaryEntry, TableName, Task } from './types';
 
 /** The session is kept next to the data, where the service worker can reach it too. */
 const storage = {
@@ -150,6 +150,37 @@ async function pushTasks(entries: OutboxEntry[]) {
     setState({ pending: await db.outbox.count() });
   }
 }
+/**
+ * Sends entries of the diary. When another device changed the same one, both texts stay: the server's in its place, and
+ * this device's as an entry of its own. They are encrypted, so nothing here can tell what differs.
+ */
+async function pushDiary(entries: OutboxEntry[]) {
+  const edits = editsOf(entries);
+  // Encrypted texts can be long.
+  for (let i = 0; i < edits.length; i += 50) {
+    const part = edits.slice(i, i + 50);
+    const ids = new Set(part.map((e) => e.id));
+    const sent = entries.filter((e) => ids.has(e.id)).map((e) => e.seq!);
+    await db.outbox.where('seq').anyOf(sent).modify({ tried: true });
+    const { data, error } = await supabase.rpc('save_diary', { edits: part });
+    if (error) throw new Error(`diary_entries: ${error.message}`);
+    await db.transaction('rw', [db.rows('diary_entries'), db.outbox], async () => {
+      await db.outbox.bulkDelete(sent);
+      for (const { id, row } of (data ?? []) as { id: string; row: Record<string, unknown> }[]) {
+        const mine = await db.rows('diary_entries').get(id);
+        // What was written since then belongs to the copy.
+        await db.outbox.where('[table+id]').equals(['diary_entries', id]).delete();
+        await db.rows('diary_entries').put(normalise(row) as unknown as DiaryEntry);
+        if (!mine || mine.deleted_at) continue;
+        const { updated_at, ...copy } = { ...mine, id: newId() };
+        void updated_at;
+        await db.rows('diary_entries').put(copy);
+        await db.outbox.add({ table: 'diary_entries', id: copy.id, patch: copy });
+      }
+    });
+    setState({ pending: await db.outbox.count() });
+  }
+}
 /** Ends a conflict: with this device's change after all, or with what is there now. */
 export async function settle({ id, patch }: Conflict, mine: boolean) {
   await db.conflicts.delete(id);
@@ -164,7 +195,10 @@ async function push() {
     const entries = await db.outbox.orderBy('seq').limit(2000).toArray();
     if (!entries.length) return;
     await pushTasks(entries.filter((e) => e.table === 'tasks'));
-    for (const { table, rows } of batches(entries.filter((e) => e.table !== 'tasks'))) {
+    await pushDiary(entries.filter((e) => e.table === 'diary_entries'));
+    for (const { table, rows } of batches(
+      entries.filter((e) => e.table !== 'tasks' && e.table !== 'diary_entries'),
+    )) {
       const { error } = await supabase
         .from(table)
         .upsert(rows as never, { onConflict: 'id', defaultToNull: false });
@@ -191,6 +225,8 @@ async function pull(table: TableName) {
       .order('updated_at')
       .order('id')
       .limit(PAGE);
+    // The app can be newer than the database for a while. The rest has to go on without the diary.
+    if (error?.code === 'PGRST205' && table.startsWith('diary_')) return;
     if (error) throw new Error(`${table}: ${error.message}`);
     const last = data.at(-1) as { updated_at: string; id: string } | undefined;
     if (!last) return;

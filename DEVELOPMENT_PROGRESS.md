@@ -1,6 +1,6 @@
 # Development progress
 
-Last updated: 31 December 2026
+Last updated: 1 January 2027
 
 ## Done
 
@@ -17,9 +17,11 @@ Last updated: 31 December 2026
 | Paid AI parts are off and hidden | `src/lib/ai.ts` | Tests, browser |
 | A large Speak button on the laptop too | `src/app.tsx`, `src/styles.css` | Browser |
 | Pastel look: cream, lilac and mauve, Poppins letters, new icon colours; light all day unless changed in Settings | `src/styles.css`, `src/lib/appearance.ts`, `public/` | Tests, browser |
+| A private diary, encrypted on the device with its own password and a recovery code; typing only | `src/lib/diary-lock.ts`, `src/lib/diary.ts`, `src/views/diary.tsx`, `20261231030000_diary.sql` | Tests, practice database, browser with sample data |
 
 ## Still to check on the real devices
 
+- [ ] The diary: make it on the Mac, open it on the phone with the same password
 - [ ] A task added on the phone appears on the Mac
 - [ ] A reminder arrives on the Samsung S21 while the app is closed
 - [ ] Voice with a real microphone hears the words right (it works, but words were misheard on 2026-12-31)
@@ -28,11 +30,13 @@ Last updated: 31 December 2026
 
 ## Still to do
 
+- [ ] Speaking into the diary, with speech turned into text on the device itself. The Speak window sends the sound to Cloudflare or Google, so the diary must not use it
 - [ ] Look at the 7 security warnings that `npm install` shows
 - [ ] Protect lists, habits and settings against old offline changes too
 
 ## Good to know
 
+- Nobody can open the diary without its password or recovery code. The server sees only when an entry was made and changed, and about how long it is.
 - Cloudflare gives 10,000 free units a day. A minute of listening takes about 473, and reading a sentence about 15. When they are used up, the app goes on with Chrome and the rules until 6 in the morning in Dhaka.
 - Supabase pauses a free project after about a week with little use. Reminders stop until it is resumed.
 - The tests run on made-up data and a practice database, not on the live one.

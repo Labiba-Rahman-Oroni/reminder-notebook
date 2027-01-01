@@ -20,7 +20,7 @@ export type Conflict = {
   fields: string[];
 };
 
-const STORES: Record<TableName, string> = {
+const FIRST = {
   folders: 'id',
   lists: 'id',
   sections: 'id, list_id',
@@ -36,6 +36,8 @@ const STORES: Record<TableName, string> = {
   focus_sessions: 'id, start_at, task_id',
   preferences: 'id',
 };
+const DIARY = { diary_vaults: 'id', diary_entries: 'id' };
+const STORES: Record<TableName, string> = { ...FIRST, ...DIARY };
 export const TABLES = Object.keys(STORES) as TableName[];
 
 export class SmartDayDB extends Dexie {
@@ -48,7 +50,7 @@ export class SmartDayDB extends Dexie {
   constructor(name = 'smartday') {
     super(name);
     this.version(1).stores({
-      ...STORES,
+      ...FIRST,
       filters: 'id',
       countdowns: 'id',
       outbox: '++seq, [table+id]',
@@ -70,6 +72,7 @@ export class SmartDayDB extends Dexie {
     // A conversation can belong to a task.
     this.version(5).stores({ chats: 'id, at, task' });
     this.version(6).stores({ conflicts: 'id' });
+    this.version(7).stores(DIARY);
   }
   rows<T extends TableName>(name: T): Table<Tables[T], string> {
     return this.table(name);
@@ -204,6 +207,9 @@ const DEFAULTS: { [T in TableName]: () => Omit<Tables[T], 'id'> } = {
     manual: false,
   }),
   preferences: () => ({ ...base(), data: {} }),
+  // Never made here: diary.ts makes it on the server first.
+  diary_vaults: () => ({ ...base(), key_id: '', data: {} }) as unknown as Omit<Tables['diary_vaults'], 'id'>,
+  diary_entries: () => ({ ...base(), key_id: '', sealed: '' }),
 };
 export function build<T extends TableName>(table: T, values: Partial<Tables[T]>): Tables[T] {
   return { id: newId(), ...DEFAULTS[table](), ...values } as Tables[T];

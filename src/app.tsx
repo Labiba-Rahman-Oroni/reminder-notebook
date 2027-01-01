@@ -1,4 +1,5 @@
 import {
+  BookHeart,
   CalendarCheck2,
   CalendarDays,
   CloudOff,
@@ -41,6 +42,7 @@ import { TasksPage } from './views/tasks';
 
 const AskPage = lazy(async () => ({ default: (await import('./views/ask')).AskPage }));
 const CalendarPage = lazy(async () => ({ default: (await import('./views/calendar')).CalendarPage }));
+const DiaryPage = lazy(async () => ({ default: (await import('./views/diary')).DiaryPage }));
 const PlanPage = lazy(async () => ({ default: (await import('./views/plan')).PlanPage }));
 const MatrixPage = lazy(async () => ({ default: (await import('./views/matrix')).MatrixPage }));
 const HabitsPage = lazy(async () => ({ default: (await import('./views/habits')).HabitsPage }));
@@ -65,6 +67,7 @@ export function App() {
                 <Route element={<Shell />}>
                   <Route path="/tasks/:scope" element={<TasksPage />} />
                   <Route path="/calendar" element={<CalendarPage />} />
+                  <Route path="/diary" element={<DiaryPage />} />
                   <Route path="/plan" element={<PlanPage />} />
                   {AI && <Route path="/ask" element={<AskPage />} />}
                   {AI && <Route path="/meetings" element={<MeetingsPage />} />}
@@ -111,6 +114,7 @@ function Shell() {
   const go = useNavigate();
   const place = useLocation();
   const path = place.pathname;
+  const inDiary = path === '/diary';
   const [find, setFind] = useState(false);
   const [add, setAdd] = useState(false);
   const [speak, setSpeak] = useState(false);
@@ -122,6 +126,7 @@ function Shell() {
     [
       ['/tasks/today', 'Tasks', <ListTodo key="i" size={21} />, true],
       ['/calendar', 'Calendar', <CalendarDays key="i" size={21} />, f.calendar],
+      ['/diary', 'Diary', <BookHeart key="i" size={21} />, f.diary],
       ['/plan', 'Plan', <CalendarCheck2 key="i" size={21} />, f.plan],
       ['/meetings', 'Meetings', <NotebookPen key="i" size={21} />, f.meetings],
       ['/matrix', 'Matrix', <Grid2x2 key="i" size={21} />, f.matrix],
@@ -173,7 +178,8 @@ function Shell() {
         e.preventDefault();
         setAdd(true);
       }
-      if (e.key === 'v') {
+      // Speak sends the sound to a company, so it is not offered beside the diary.
+      if (e.key === 'v' && !inDiary) {
         e.preventDefault();
         setSpeak(true);
       }
@@ -193,6 +199,7 @@ function Shell() {
             i: '/tasks/inbox',
             w: '/tasks/week',
             c: '/calendar',
+            d: '/diary',
             l: '/plan',
             ...(AI && { n: '/meetings' }),
             m: '/matrix',
@@ -212,7 +219,7 @@ function Shell() {
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [go]);
+  }, [go, inDiary]);
   const waiting = `${s.pending} ${s.pending === 1 ? 'change' : 'changes'} waiting`;
   const status =
     s.phase === 'error'
@@ -247,10 +254,12 @@ function Shell() {
       <nav className="rail" aria-label="Main">
         <img src="/icon.svg" alt="Reminder Notebook" />
         {links.map(link)}
-        <button title="Speak (V)" onClick={() => setSpeak(true)}>
-          <Mic size={21} />
-          Speak
-        </button>
+        {!inDiary && (
+          <button title="Speak (V)" onClick={() => setSpeak(true)}>
+            <Mic size={21} />
+            Speak
+          </button>
+        )}
         <span className="gap" />
         {/* Syncing goes by itself, so it shows only when it cannot. */}
         {(s.phase === 'offline' || s.phase === 'error') && (

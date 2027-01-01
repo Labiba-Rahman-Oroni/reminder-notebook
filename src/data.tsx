@@ -34,6 +34,7 @@ export type Prefs = {
   smart: Record<SmartId, Show>;
   features: {
     calendar: boolean;
+    diary: boolean;
     plan: boolean;
     ask: boolean;
     matrix: boolean;
@@ -107,6 +108,7 @@ export const DEFAULT_PREFS: Prefs = {
   },
   features: {
     calendar: true,
+    diary: true,
     plan: true,
     ask: true,
     matrix: true,

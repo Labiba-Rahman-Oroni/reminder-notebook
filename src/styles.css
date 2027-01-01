@@ -6411,3 +6411,138 @@ hr {
   padding: 6px 12px 0;
   max-width: 260px;
 }
+/* The private diary. */
+.diary {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.modal .diary {
+  height: auto;
+}
+.diary .gate {
+  width: min(430px, calc(100% - 32px));
+  margin: auto;
+  padding: 26px 0;
+  display: grid;
+  gap: 14px;
+}
+.modal .diary .gate {
+  width: 100%;
+  padding: 0;
+}
+.diary .gate .disc {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--hero);
+  color: var(--brand);
+}
+.diary .warn {
+  display: grid;
+  gap: 6px;
+  padding: 13px 16px;
+  border-radius: var(--r);
+  background: var(--late-soft);
+}
+.diary .code {
+  padding: 16px;
+  border-radius: var(--r);
+  background: var(--sunk);
+  font: 600 1.15rem/1.7 var(--mono);
+  text-align: center;
+  user-select: all;
+}
+.secret .btn {
+  flex: none;
+}
+.diary .plain {
+  justify-self: center;
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.diary .leaves {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.diary .leaves.writing {
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 2fr);
+}
+.diary .entries {
+  overflow-y: auto;
+  padding: 2px 14px 96px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.diary .entry {
+  display: grid;
+  gap: 4px;
+  padding: 13px 16px;
+  text-align: start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--rest);
+}
+.diary .entry.open {
+  border-color: var(--brand);
+}
+.diary .entry small {
+  color: var(--brand);
+  font-weight: 500;
+}
+.diary .says {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--soft);
+}
+.diary .paper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  margin: 2px 14px 14px 0;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--rest);
+}
+.diary .paper .back {
+  display: none;
+}
+.diary .paper textarea {
+  flex: 1;
+  min-height: 120px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+@media (max-width: 760px) {
+  .diary .leaves.writing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .diary .leaves.writing .entries {
+    display: none;
+  }
+  .diary .paper {
+    margin-inline: 10px;
+  }
+  .diary .paper .back {
+    display: inline-grid;
+  }
+}

@@ -34,14 +34,19 @@ export async function restore(
   onStep: (done: number, all: number) => void = () => {},
 ): Promise<number> {
   const changes: Change[] = [];
-  for (const t of TABLES)
+  // Encrypted entries only make sense with the key they were made with. The key itself is never put back from a file.
+  const diary = (await db.rows('diary_vaults').get(userId))?.key_id;
+  for (const t of TABLES) {
+    if (t === 'diary_vaults') continue;
     for (const row of b.tables[t] ?? []) {
       if (!row || typeof row.id !== 'string') continue;
+      if (t === 'diary_entries' && (row as { key_id?: string }).key_id !== diary) continue;
       const { updated_at, ...patch } = row as Record<string, unknown>;
       void updated_at;
       const id = t === 'preferences' ? userId : row.id;
       changes.push({ table: t, id, patch: { ...patch, id } } as unknown as Change);
     }
+  }
   for (let i = 0; i < changes.length; i += 1000) {
     await writeMany(changes.slice(i, i + 1000));
     onStep(Math.min(changes.length, i + 1000), changes.length);

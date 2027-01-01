@@ -57,6 +57,7 @@ const KEYS: [string, string][] = [
   ['G then I', 'Inbox'],
   ['G then W', 'Next 7 days'],
   ['G then C', 'Calendar'],
+  ['G then D', 'Diary'],
   ['G then L', 'Plan'],
   ...((AI
     ? [
@@ -179,6 +180,7 @@ function Screens() {
   const { prefs, setPrefs } = useData();
   const names: Record<keyof Prefs['features'], string> = {
     calendar: 'Calendar',
+    diary: 'Diary',
     plan: 'Plan',
     ask: 'Ask',
     meetings: 'Meetings',
@@ -653,7 +655,7 @@ function DataPart() {
     <>
       <Opt
         name="Save everything to a file"
-        hint="Tasks, habits, focus and settings. Attached files are listed but not included."
+        hint="Tasks, habits, focus and settings. The diary is in it too, still locked with your diary password. Attached files are listed but not included."
       >
         <button
           className="btn"

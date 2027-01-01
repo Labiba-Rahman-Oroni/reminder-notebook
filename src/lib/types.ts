@@ -1,3 +1,5 @@
+import type { Vault } from './diary-lock';
+
 export type Base = {
   id: string;
   created_at: string;
@@ -144,6 +146,11 @@ export type FocusSession = Base & {
 };
 export type Preferences = Base & { data: Record<string, unknown> };
 
+/** The diary's key, locked with the password and with the recovery code. */
+export type DiaryVault = Base & Vault;
+/** An entry of the diary. What it says is only in `sealed`, encrypted. */
+export type DiaryEntry = Base & { key_id: string; sealed: string };
+
 export type Tables = {
   folders: Folder;
   lists: List;
@@ -159,5 +166,7 @@ export type Tables = {
   habit_checkins: Checkin;
   focus_sessions: FocusSession;
   preferences: Preferences;
+  diary_vaults: DiaryVault;
+  diary_entries: DiaryEntry;
 };
 export type TableName = keyof Tables;
